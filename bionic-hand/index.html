@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bionic Hand — Jeremy De Leon</title>
+<meta name="description" content="An Arduino-controlled bionic hand with servo-driven fingers, designed in SolidWorks and 3D printed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../" class="brand">Jeremy De Leon</a>
+    <ul class="nav-links">
+      <li><a href="../#work">Work</a></li>
+      <li class="hide-sm"><a href="../#art">Art</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../JeremyDeLeon_Resume.pdf" target="_blank" class="btn-sm">Resume ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap p-head">
+  <a class="back" href="../#hand">← All work</a>
+  <div class="num">03</div>
+  <h1>Bionic Hand</h1>
+  <p class="summary">An Arduino-controlled hand with servo-driven fingers, designed in SolidWorks and 3D printed.</p>
+  <dl class="facts-row">
+    <div><dt>Type</dt><dd>Personal project</dd></div>
+    <div><dt>Focus</dt><dd>Mechanism design, electromechanical control</dd></div>
+    <div><dt>Year</dt><dd>2024</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, Arduino, C++, 3D printing</dd></div>
+  </dl>
+</header>
+
+<div class="wrap">
+  <div class="p-hero"><img src="../img/hand-prototype.png" alt="Bionic hand prototype"></div>
+</div>
+
+<main class="wrap story">
+
+  <section class="chapter">
+    <h2><small>01</small>The idea</h2>
+    <div class="body">
+      <p>I wanted to build a hand whose fingers could be driven by an Arduino, and to take it all the way from CAD to a working printed prototype.</p>
+      <p class="todo">Why a bionic hand — what got you interested? Was there a goal like a specific grip or gesture?</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>02</small>Design</h2>
+    <div class="body">
+      <p>I designed the hand in SolidWorks with the servos mounted in the base. The servos pull the fingers closed, so the fingers themselves can stay light and simple.</p>
+      <p>Because the parts were 3D printed, I made 2D drawings with GD&amp;T callouts to define the fabrication tolerances for the printed components.</p>
+      <p class="todo">How do the servos connect to the fingers (string/tendon, linkage)? What makes the fingers open again (springs, elastic, the servo)?</p>
+      <div class="figs">
+        <figure class="render"><img src="../img/hand-assembly.png" alt="Bionic hand SolidWorks assembly"><figcaption>Assembly</figcaption></figure>
+        <figure class="render"><img src="../img/hand-part.png" alt="Bionic hand component CAD"><figcaption>Component</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>03</small>Build &amp; control</h2>
+    <div class="body">
+      <p>I printed the parts, assembled the prototype, and wrote the Arduino control code in C++ to drive the servos.</p>
+      <p class="todo">What went wrong on the first print/assembly, and what did you change? How is it controlled (buttons, a potentiometer, preset motions)?</p>
+      <div class="figs">
+        <figure class="render"><img src="../img/hand-prototype.png" alt="Assembled bionic hand prototype with servos"><figcaption>Prototype</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>04</small>Result</h2>
+    <div class="body">
+      <p class="todo">What can it do — which fingers move, can it grip anything? What would you change in a V2?</p>
+    </div>
+  </section>
+
+  <a class="next" href="../petalux/"><span>Next project</span><strong>Petalux Flower Lamp →</strong></a>
+</main>
+
+<footer><div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div></footer>
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

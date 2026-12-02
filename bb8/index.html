@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruin BB-8 — Jeremy De Leon</title>
+<meta name="description" content="Designing the magnet-coupled head articulation mechanism for a spherical rolling robot with ASME X1 Robotics at UCLA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../" class="brand">Jeremy De Leon</a>
+    <ul class="nav-links">
+      <li><a href="../#work">Work</a></li>
+      <li class="hide-sm"><a href="../#art">Art</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../JeremyDeLeon_Resume.pdf" target="_blank" class="btn-sm">Resume ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap p-head">
+  <a class="back" href="../#bb8">← All work</a>
+  <div class="num">02</div>
+  <h1>Bruin BB-8</h1>
+  <p class="summary">A spherical rolling robot whose head stays on top, held only by magnets. I designed the internal mechanism that moves it.</p>
+  <dl class="facts-row">
+    <div><dt>Role</dt><dd>Mechanical Engineer</dd></div>
+    <div><dt>Team</dt><dd>ASME UCLA · X1 Robotics</dd></div>
+    <div><dt>Timeline</dt><dd>Sep 2025–Jun 2026</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, FEA, motors, IMU</dd></div>
+  </dl>
+</header>
+
+<div class="wrap">
+  <div class="p-hero"><img src="../img/bb8-sphere.png" alt="BB-8 sphere CAD render"></div>
+  <div class="stats">
+    <div class="stat"><b>3-axis</b><span>head articulation, independent of the chassis</span></div>
+    <div class="stat"><b>±0.25 mm</b><span>interface tolerances, found through testing</span></div>
+    <div class="stat"><b>1.5–2×</b><span>factor of safety, checked with FEA</span></div>
+  </div>
+</div>
+
+<main class="wrap story">
+
+  <section class="chapter">
+    <h2><small>01</small>The problem</h2>
+    <div class="body">
+      <p>BB-8 is a sphere that rolls: omni-wheels inside drive the shell, which gives it holonomic movement in any direction. The head sits on top of the rolling shell with no physical connection to the inside, held on only by magnets.</p>
+      <p>That means the head has to stay put and stay pointed the right way while the shell spins underneath it. My job was the internal articulation arm that moves the head through the shell.</p>
+      <p class="todo">What were the team's goals for the robot (demo, competition, outreach)? What was the hardest requirement for the head mechanism?</p>
+      <div class="figs">
+        <figure class="render"><img src="../img/bb8-diagram.png" alt="BB-8 full assembly diagram"><figcaption>Full assembly</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>02</small>Design</h2>
+    <div class="body">
+      <p>I designed a magnet-coupled actuation mechanism in SolidWorks that lets the head articulate on three axes independently of the chassis, with the arm reaching a 253 mm radial distance out to the shell.</p>
+      <p>I validated the 6061-T6 aluminum structure with FEA before anything was manufactured, choosing materials to reach a 1.5–2× factor of safety.</p>
+      <p class="todo">How do the three axes work (which motors move what)? Why magnets in the arm vs. other options? What load cases did you run in FEA?</p>
+      <div class="figs">
+        <figure><img src="../img/bb8-cad.jpg" alt="BB-8 internal drivetrain CAD"><figcaption>Internal CAD</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>03</small>Testing the magnets</h2>
+    <div class="body">
+      <p>The magnetic coupling only works if the gap between the internal magnets and the head is right. Rather than guess, I set the interface tolerances empirically: I tested the coupling and landed on ±0.25 mm tolerances that keep the magnets strong enough while still allowing a press-fit assembly.</p>
+      <p class="todo">What did the tests look like (different gaps? magnet sizes? pull tests?) and what did you learn — e.g. "too big a gap and the head slid off when…".</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>04</small>Build &amp; integration</h2>
+    <div class="body">
+      <p>I integrated the drive motors and an IMU for chassis stabilization, so the robot keeps the shell oriented correctly while it moves.</p>
+      <p class="todo">Any problems when everything came together (wiring, weight balance, the head wobbling)? How did you fix them?</p>
+      <div class="figs">
+        <figure><img src="../img/bb8-build.jpg" alt="BB-8 internal chassis build" style="object-position:center 40%"><figcaption>Chassis build</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>05</small>Result</h2>
+    <div class="body">
+      <p class="todo">Where did it end up — does it roll with the head attached? Any video or photo of it running would make this page much stronger.</p>
+    </div>
+  </section>
+
+  <a class="next" href="../bionic-hand/"><span>Next project</span><strong>Bionic Hand →</strong></a>
+</main>
+
+<footer><div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div></footer>
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Exchange Mechanism — Jeremy De Leon</title>
+<meta name="description" content="Designing and machining a toolhead exchange mechanism for an AI benchtop lab robot at the UCLA Di Carlo Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../" class="brand">Jeremy De Leon</a>
+    <ul class="nav-links">
+      <li><a href="../#work">Work</a></li>
+      <li class="hide-sm"><a href="../#art">Art</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../JeremyDeLeon_Resume.pdf" target="_blank" class="btn-sm">Resume ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap p-head">
+  <a class="back" href="../#dicarlo">← All work</a>
+  <div class="num">01</div>
+  <h1>Tool Exchange Mechanism</h1>
+  <p class="summary">A toolhead swap mechanism for an AI-driven benchtop lab robot. I designed it in Fusion 360, then machined the parts myself.</p>
+  <dl class="facts-row">
+    <div><dt>Role</dt><dd>Undergraduate Researcher, CAD &amp; manufacturing</dd></div>
+    <div><dt>Lab</dt><dd>UCLA Di Carlo Lab</dd></div>
+    <div><dt>Timeline</dt><dd>Jan–Jun 2026</dd></div>
+    <div><dt>Tools</dt><dd>Fusion 360, CNC, manual mill, lathe, GD&amp;T</dd></div>
+  </dl>
+</header>
+
+<div class="wrap">
+  <div class="p-hero"><img src="../img/dicarlo-exploded.png" alt="Exploded assembly of the toolhead exchange mechanism"></div>
+  <div class="stats">
+    <div class="stat"><b>&lt;30 s</b><span>per toolhead swap, repeatable</span></div>
+    <div class="stat"><b>0.05 mm</b><span>assembly tolerance on machined parts</span></div>
+    <div class="stat"><b>+80%</b><span>reliability across 3 design iterations</span></div>
+  </div>
+</div>
+
+<main class="wrap story">
+
+  <section class="chapter">
+    <h2><small>01</small>The problem</h2>
+    <div class="body">
+      <p>The Di Carlo Lab is building a benchtop robot that uses LLM-driven automation to run microfluidic bioassay workflows. For one robot to handle a full workflow, it has to switch between different tools, and that switch has to be quick and land in exactly the same place every time.</p>
+      <p>I owned the mechanism that makes that swap happen, from the first CAD model through machining, assembly, and testing.</p>
+      <p class="todo">What did the robot do before this existed — were tools swapped by hand? What made a swap "fail" (misalignment, a tool dropping, the lock not seating)?</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>02</small>Design</h2>
+    <div class="body">
+      <p>I designed the mechanism in Fusion 360 and selected and integrated the servo actuator that drives it. Because the parts would be machined rather than printed, I released fully dimensioned drawings with GD&amp;T per ASME Y14.5 and kept the design documentation current as the design changed.</p>
+      <p class="todo">How does the lock actually work — rotate-to-lock, a detent, a cam? Why did you pick this servo (torque, size, cost)? One sentence on what drove the overall shape.</p>
+      <div class="figs">
+        <figure class="render"><img src="../img/dicarlo-exploded.png" alt="Exploded CAD assembly"><figcaption>Exploded assembly</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>03</small>Build</h2>
+    <div class="body">
+      <p>I machined the structural parts myself on the CNC mill, manual mill, and lathe in the UCLA machine shop, in 6061-T6 aluminum and stainless steel, holding a 0.05 mm assembly tolerance.</p>
+      <p class="todo">Anything that was tricky to machine (thin walls, holding the part, a tight bore)? Roughly how many parts did you make?</p>
+      <div class="figs">
+        <figure><img src="../img/dicarlo-machining.gif" alt="CNC machining in progress"><figcaption>Machining</figcaption></figure>
+        <figure><img src="../img/dicarlo-part.jpg" alt="Finished machined aluminum part"><figcaption>Finished part</figcaption></figure>
+        <figure><img src="../img/dicarlo-tools.jpg" alt="Tool setup for the CNC mill"><figcaption>Tool setup</figcaption></figure>
+        <figure><img src="../img/dicarlo-mill.jpg" alt="Haas CNC mill in the UCLA machine shop"><figcaption>Haas mill</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>04</small>Iterations</h2>
+    <div class="body">
+      <p>The first versions didn't swap reliably. Over three design iterations I used failure analysis to find what was going wrong and refined the tolerance stack-up between the mating parts, which improved reliability by 80%.</p>
+      <p class="todo">This is the most important part for recruiters. For each version: what failed, how you figured out why, and what you changed. Even one line per version is great — e.g. "V1: ring bound when … → V2: opened clearance on …".</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>05</small>Result</h2>
+    <div class="body">
+      <p>The final mechanism swaps toolheads in under 30 seconds, repeatably, with machined parts held to 0.05 mm.</p>
+      <p class="todo">What happened next — is it in use on the robot? Anything you'd do differently with another iteration?</p>
+    </div>
+  </section>
+
+  <a class="next" href="../bb8/"><span>Next project</span><strong>Bruin BB-8 →</strong></a>
+</main>
+
+<footer><div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div></footer>
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

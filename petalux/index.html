@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petalux Flower Lamp — Jeremy De Leon</title>
+<meta name="description" content="Leading a 10-person team to build a flower lamp whose petals open and close from a phone app, at UCLA Creative Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../" class="brand">Jeremy De Leon</a>
+    <ul class="nav-links">
+      <li><a href="../#work">Work</a></li>
+      <li class="hide-sm"><a href="../#art">Art</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../JeremyDeLeon_Resume.pdf" target="_blank" class="btn-sm">Resume ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap p-head">
+  <a class="back" href="../#petalux">← All work</a>
+  <div class="num">04</div>
+  <h1>Petalux Flower Lamp</h1>
+  <p class="summary">A lamp with petals that open and close from a phone app. I led the 10-person team and did the mechanical design.</p>
+  <dl class="facts-row">
+    <div><dt>Role</dt><dd>Project Lead &amp; mechanical design</dd></div>
+    <div><dt>Org</dt><dd>UCLA Creative Labs</dd></div>
+    <div><dt>Timeline</dt><dd>Apr–Jun 2026</dd></div>
+    <div><dt>Tools</dt><dd>Fusion 360, ESP32, BLE, 3D printing</dd></div>
+  </dl>
+</header>
+
+<div class="wrap">
+  <div class="p-hero photo"><img src="../img/petalux-cad.jpg" alt="Petalux petal mechanism in Fusion 360"></div>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>person team across mechanical, electrical &amp; software</span></div>
+    <div class="stat"><b>20°</b><span>petal actuation via lead screw</span></div>
+    <div class="stat"><b>BLE</b><span>phone app talking to ESP32 controls</span></div>
+  </div>
+</div>
+
+<main class="wrap story">
+
+  <section class="chapter">
+    <h2><small>01</small>The idea</h2>
+    <div class="body">
+      <p>Petalux is an interactive lamp: tap a button in a phone app and the petals open or close. It's a small consumer product that needs a mechanism, electronics, and an app to all work together.</p>
+      <p class="todo">Where did the idea come from? Who was it for — a gift, a showcase, the end-of-quarter Creative Labs demo?</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>02</small>Leading the team</h2>
+    <div class="body">
+      <p>As project lead, I coordinated a 10-person team split into mechanical, electrical, and software subteams, while also doing the mechanical design myself.</p>
+      <p class="todo">How did you keep the subteams in sync (weekly meetings, deadlines, a shared doc)? Any moment where the subteams' work didn't fit together and you had to sort it out?</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>03</small>The mechanism</h2>
+    <div class="body">
+      <p>I designed and iterated the petal mechanism in Fusion 360: a threaded lead screw, a petal bracket, and a motor mount, giving 20° of petal actuation. I checked the gear and linkage clearances in CAD so the petals wouldn't bind as they moved.</p>
+      <p class="todo">What changed between iterations? Did the petals ever bind or jam on a printed version, and what fixed it?</p>
+      <div class="figs">
+        <figure class="render"><img src="../img/petalux-components.jpg" alt="Petalux full assembly and individual components"><figcaption>Assembly &amp; components</figcaption></figure>
+        <figure><img src="../img/petalux-cad.jpg" alt="Petal mechanism in Fusion 360 at 20 degrees"><figcaption>Petal motion in Fusion</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>04</small>Electronics &amp; app</h2>
+    <div class="body">
+      <p>An ESP32 drives the motor, and the phone app talks to it over Bluetooth Low Energy (BLE).</p>
+      <p class="todo">Anything you personally did here, or a challenge between the mechanism and the electronics (e.g. motor torque, fitting the board in the base)?</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>05</small>Result</h2>
+    <div class="body">
+      <p class="todo">Did the final lamp work end-to-end (app → petals)? A photo or short video of it opening would be the best thing on this page.</p>
+    </div>
+  </section>
+
+  <a class="next" href="../dicarlo/"><span>Back to the first project</span><strong>Tool Exchange Mechanism →</strong></a>
+</main>
+
+<footer><div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div></footer>
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

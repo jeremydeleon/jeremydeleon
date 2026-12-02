@@ -8,142 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #1a1a1a;
-    --muted: #6b6b6b;
-    --line: #e2e2e0;
-    --bg: #ffffff;
-    --card: #f2f2f0;
-    --accent: #c2410c;
-    --max: 1180px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: "League Spartan", "Helvetica Neue", Arial, sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
-  a { color: inherit; }
-  img { display: block; max-width: 100%; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
-
-  /* ── Nav ── */
-  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; }
-  .nav-links { display: flex; gap: 28px; list-style: none; font-size: 14px; }
-  .nav-links a { text-decoration: none; color: var(--muted); transition: color .15s; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links .btn-sm { color: var(--ink); border: 1px solid var(--ink); padding: 6px 14px; border-radius: 999px; }
-  .nav-links .btn-sm:hover { background: var(--ink); color: #fff; }
-
-  /* ── Hero (mirrors the portfolio cover) ── */
-  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 60px); max-height: 900px; border-bottom: 1px solid var(--line); }
-  .hero-left { padding: 72px 56px 48px max(32px, calc((100vw - var(--max)) / 2 + 32px)); display: flex; flex-direction: column; }
-  .hero h1 { font-size: clamp(56px, 7vw, 92px); }
-  .hero .sub { margin-top: 14px; color: var(--muted); font-size: 16px; }
-  .hero .intro { margin-top: 28px; font-size: 19px; max-width: 30ch; }
-  .index { margin-top: auto; padding-top: 48px; list-style: none; font-size: 15px; }
-  .index li { border-bottom: 1px solid var(--line); }
-  .index a { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; text-decoration: none; transition: padding .2s; }
-  .index a:hover { padding-left: 8px; }
-  .index span { color: var(--muted); font-size: 13.5px; }
-  .hero-contact { margin-top: 28px; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
-  .hero-contact a { text-decoration: none; }
-  .hero-contact a:hover { color: var(--ink); }
-  .hero-art { background: #111; overflow: hidden; }
-  .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-
-  /* ── Sections ── */
-  section.block { padding: 96px 0; border-bottom: 1px solid var(--line); }
-  .label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-
-  /* ── Project (mirrors the portfolio project pages) ── */
-  .proj { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
-  .info { position: sticky; top: 100px; }
-  .num { font-family: "League Spartan", sans-serif; color: var(--accent); font-size: 15px; margin-bottom: 10px; }
-  .info h2 { font-size: 38px; margin-bottom: 8px; }
-  .meta { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
-  .info p { font-size: 16px; }
-  .info ul { margin-top: 18px; padding-left: 18px; font-size: 15px; }
-  .info li { margin-bottom: 6px; }
-  .info li strong { font-weight: 600; }
-  .tools { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tools span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
-
-  .grid { display: grid; gap: 12px; }
-  .grid figure { background: var(--card); overflow: hidden; position: relative; cursor: zoom-in; min-height: 200px; }
-  .grid figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-  .grid figure:hover img { transform: scale(1.025); }
-  .grid figure.render img { object-fit: contain; padding: 24px; }
-  .grid figcaption { position: absolute; left: 0; bottom: 0; font-size: 12px; background: #fff; padding: 4px 10px 3px 0; }
-  .g-dicarlo { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 340px 260px; }
-  .g-dicarlo .a { grid-column: 1 / 3; }
-
-  .g-bb8 { grid-template-columns: 1fr 1fr; grid-template-rows: 400px 320px; }
-  .g-bb8 .d { grid-column: 1 / 3; }
-  .g-hand { grid-template-columns: 1.2fr 1fr; grid-template-rows: 300px 300px; }
-  .g-hand .a { grid-row: 1 / 3; }
-  .g-lamp { grid-template-rows: 300px 380px; }
-
-  /* ── More work ── */
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
-  .card { border: 1px solid var(--line); padding: 28px; }
-  .card h3 { font-size: 22px; margin-bottom: 4px; }
-  .card .meta { margin-bottom: 14px; }
-  .card ul { padding-left: 18px; font-size: 15px; }
-  .card li { margin-bottom: 5px; }
-  h2.section-title { font-size: 44px; margin-bottom: 36px; }
-
-  /* ── Art ── */
-  .art { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: 300px 300px; gap: 12px; }
-  .art figure { background: #111; overflow: hidden; cursor: zoom-in; }
-  .art figure:first-child { grid-row: 1 / 3; }
-  .art img { width: 100%; height: 100%; object-fit: cover; }
-
-  /* ── About ── */
-  .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
-  .about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; background: var(--card); }
-  .about .lead { font-size: 22px; line-height: 1.4; margin-bottom: 20px; }
-  .about p { font-size: 16px; max-width: 62ch; }
-  .facts { margin-top: 28px; border-top: 1px solid var(--line); font-size: 15px; }
-  .facts div { display: grid; grid-template-columns: 140px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .facts dt { color: var(--muted); }
-  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; text-decoration: none; font-size: 15px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--ink); }
-  .btn.primary { background: var(--ink); color: #fff; }
-  .btn:hover { opacity: .85; }
-
-  footer { padding: 36px 0; font-size: 13px; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; }
-
-  /* ── Lightbox ── */
-  #lb { position: fixed; inset: 0; background: rgba(15,15,15,.92); display: none; align-items: center; justify-content: center; z-index: 100; cursor: zoom-out; padding: 40px; }
-  #lb.open { display: flex; }
-  #lb img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
-
-  @media (max-width: 400px) { .nav-links li:first-child { display: none; } }
-
-  /* ── Mobile ── */
-  @media (max-width: 880px) {
-    .wrap { padding: 0 20px; }
-    .nav-links { gap: 14px; font-size: 13px; }
-    .brand { font-size: 16px; }
-    .nav-links .btn-sm { padding: 5px 11px; }
-    .nav-links .hide-sm { display: none; }
-    .hero { grid-template-columns: 1fr; max-height: none; }
-    .hero-left { padding: 48px 20px 40px; }
-    .hero-art { height: 420px; order: -1; }
-    .proj, .about { grid-template-columns: 1fr; gap: 32px; }
-    .info { position: static; }
-    .g-dicarlo, .g-bb8, .g-hand, .g-lamp, .art { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
-    .g-dicarlo .a, .g-bb8 .d { grid-column: 1 / 3; }
-    .g-hand .a, .art figure:first-child { grid-row: auto; grid-column: 1 / 3; }
-    .g-lamp figure { grid-column: 1 / 3; }
-    .cards { grid-template-columns: 1fr; }
-    .about img { max-width: 260px; }
-    section.block { padding: 64px 0; }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -188,7 +53,7 @@
     <div class="wrap proj">
       <div class="info">
         <div class="num">01</div>
-        <h2>Tool Exchange Mechanism</h2>
+        <h2><a href="dicarlo/" style="text-decoration:none">Tool Exchange Mechanism</a></h2>
         <div class="meta">Di Carlo Lab, AI Benchtop Robot · Jan–Jun 2026</div>
         <p>Toolhead swap mechanism for a benchtop lab robot. I designed it in Fusion 360 and machined the parts myself on the CNC, manual mill, and lathe.</p>
         <ul>
@@ -198,6 +63,7 @@
           <li>Servo selection and integration, GD&amp;T drawings per ASME Y14.5</li>
         </ul>
         <div class="tools"><span>Fusion 360</span><span>CNC</span><span>Manual mill</span><span>Lathe</span><span>GD&amp;T</span></div>
+        <a class="full-story" href="dicarlo/">Read the full story →</a>
       </div>
       <div class="grid g-dicarlo">
         <figure class="a render"><img src="img/dicarlo-exploded.png" alt="Exploded assembly of the toolhead exchange mechanism"><figcaption>Exploded assembly</figcaption></figure>
@@ -214,7 +80,7 @@
     <div class="wrap proj">
       <div class="info">
         <div class="num">02</div>
-        <h2>Bruin BB-8</h2>
+        <h2><a href="bb8/" style="text-decoration:none">Bruin BB-8</a></h2>
         <div class="meta">ASME X1 Robotics · Sep 2025–Jun 2026</div>
         <p>Spherical rolling robot. Omni-wheels inside drive the shell, and the head is held on magnetically. I worked on the magnet-coupled mechanism that moves the head.</p>
         <ul>
@@ -224,6 +90,7 @@
           <li>Integrated drive motors and IMU for stabilization</li>
         </ul>
         <div class="tools"><span>SolidWorks</span><span>FEA</span><span>Magnetic coupling</span><span>IMU</span></div>
+        <a class="full-story" href="bb8/">Read the full story →</a>
       </div>
       <div class="grid g-bb8">
         <figure><img src="img/bb8-build.jpg" alt="BB-8 internal chassis build" style="object-position:center 40%"></figure>
@@ -238,7 +105,7 @@
     <div class="wrap proj">
       <div class="info">
         <div class="num">03</div>
-        <h2>Bionic Hand</h2>
+        <h2><a href="bionic-hand/" style="text-decoration:none">Bionic Hand</a></h2>
         <div class="meta">Personal project</div>
         <p>Arduino-controlled hand with servo-driven fingers. Designed in SolidWorks and 3D printed.</p>
         <ul>
@@ -246,6 +113,7 @@
           <li>2D drawings with GD&amp;T callouts for the printed parts</li>
         </ul>
         <div class="tools"><span>SolidWorks</span><span>Arduino</span><span>C++</span><span>3D printing</span></div>
+        <a class="full-story" href="bionic-hand/">Read the full story →</a>
       </div>
       <div class="grid g-hand">
         <figure class="a render"><img src="img/hand-prototype.png" alt="Bionic hand prototype"><figcaption>Prototype</figcaption></figure>
@@ -260,7 +128,7 @@
     <div class="wrap proj">
       <div class="info">
         <div class="num">04</div>
-        <h2>Petalux Flower Lamp</h2>
+        <h2><a href="petalux/" style="text-decoration:none">Petalux Flower Lamp</a></h2>
         <div class="meta">UCLA Creative Labs · Apr–Jun 2026</div>
         <p>Lamp with petals that open and close from a phone app. I led the 10-person team and did the mechanical design.</p>
         <ul>
@@ -268,6 +136,7 @@
           <li>Checked gear and linkage clearances in Fusion so the petals don't bind</li>
         </ul>
         <div class="tools"><span>Fusion 360</span><span>ESP32</span><span>BLE</span><span>3D printing</span></div>
+        <a class="full-story" href="petalux/">Read the full story →</a>
       </div>
       <div class="grid g-lamp">
         <figure class="render"><img src="img/petalux-components.jpg" alt="Petalux full assembly and individual components"></figure>
@@ -366,17 +235,6 @@
 
 <div id="lb" aria-hidden="true"><img alt=""></div>
 
-<script>
-  // Click any project or art image to view it larger; click again or press Esc to close.
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.grid figure img, .art figure img').forEach(img => {
-    img.parentElement.addEventListener('click', () => {
-      lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
-    });
-  });
-  const close = () => lb.classList.remove('open');
-  lb.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-</script>
+<script src="js/lightbox.js"></script>
 </body>
 </html>
