@@ -63,9 +63,12 @@
   <section class="chapter">
     <h2><small>02</small>Design</h2>
     <div class="body">
-      <p>I designed a magnet-coupled actuation mechanism in SolidWorks that lets the head articulate on three axes independently of the chassis, with the arm reaching a 253 mm radial distance out to the shell.</p>
-      <p>I validated the 6061-T6 aluminum structure with FEA before anything was manufactured, choosing materials to reach a 1.5–2× factor of safety.</p>
-      <p class="todo">How do the three axes work (which motors move what)? Why magnets in the arm vs. other options? What load cases did you run in FEA?</p>
+      <p>I designed the head mechanism in SolidWorks as an internal arm that reaches 253 mm out to the inside of the shell, with magnets at its tip that couple to the head through the shell wall. Three axes of motion come from two simple stages:</p>
+      <ul>
+        <li><strong>Yaw:</strong> a lazy susan at the bottom of the arm lets the whole arm spin, turning the head left and right.</li>
+        <li><strong>Pitch &amp; roll:</strong> a servo at the base of the arm tilts it, so the head can nod and lean.</li>
+      </ul>
+      <p>Because the head just follows the magnets, all of this happens independently of the chassis rolling the shell. I validated the 6061-T6 aluminum structure with FEA before anything was manufactured, choosing materials to reach a 1.5–2× factor of safety.</p>
       <div class="figs">
         <figure><img src="../img/bb8-cad.jpg" alt="BB-8 internal drivetrain CAD"><figcaption>Internal CAD</figcaption></figure>
       </div>
@@ -75,8 +78,8 @@
   <section class="chapter">
     <h2><small>03</small>Testing the magnets</h2>
     <div class="body">
-      <p>The magnetic coupling only works if the gap between the internal magnets and the head is right. Rather than guess, I set the interface tolerances empirically: I tested the coupling and landed on ±0.25 mm tolerances that keep the magnets strong enough while still allowing a press-fit assembly.</p>
-      <p class="todo">What did the tests look like (different gaps? magnet sizes? pull tests?) and what did you learn — e.g. "too big a gap and the head slid off when…".</p>
+      <p>The magnetic coupling only works if the gap between the internal magnets and the head is right. Rather than guess, I set the interface tolerances empirically.</p>
+      <p>I 3D printed PLA test interfaces at different gaps and compared how well each one held. We didn't have a force gauge, so the testing was qualitative, judging the hold by hand rather than measuring it. It was enough to find the range that worked, and I landed on ±0.25 mm tolerances that keep the coupling strong while still allowing a press-fit assembly.</p>
     </div>
   </section>
 
