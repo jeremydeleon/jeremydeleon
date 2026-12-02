@@ -1,1520 +1,382 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>jdl</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --black:   #0D0D0D;
-      --ink:     #111111;
-      --white:   #F2F0EB;
-      --dim:     rgba(242,240,235,0.45);
-      --dimmer:  rgba(242,240,235,0.22);
-      --accent:  #C4501A;
-      --accent2: #E8722A;
-      --border:  rgba(242,240,235,0.10);
-      --border2: rgba(242,240,235,0.16);
-      --sans:    'Epilogue', 'Helvetica Neue', Helvetica, sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremy De Leon — Mechanical Engineer</title>
+<meta name="description" content="Jeremy De Leon — mechanical engineering student at UCLA. Mechanisms, product design, and hardware built from CAD to machined part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e2e2e0;
+    --bg: #ffffff;
+    --card: #f2f2f0;
+    --accent: #c2410c;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: "League Spartan", "Helvetica Neue", Arial, sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+  /* ── Nav ── */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; list-style: none; font-size: 14px; }
+  .nav-links a { text-decoration: none; color: var(--muted); transition: color .15s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .btn-sm { color: var(--ink); border: 1px solid var(--ink); padding: 6px 14px; border-radius: 999px; }
+  .nav-links .btn-sm:hover { background: var(--ink); color: #fff; }
 
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: var(--sans);
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-      cursor: none;
-    }
+  /* ── Hero (mirrors the portfolio cover) ── */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 60px); max-height: 900px; border-bottom: 1px solid var(--line); }
+  .hero-left { padding: 72px 56px 48px max(32px, calc((100vw - var(--max)) / 2 + 32px)); display: flex; flex-direction: column; }
+  .hero h1 { font-size: clamp(56px, 7vw, 92px); }
+  .hero .sub { margin-top: 14px; color: var(--muted); font-size: 16px; }
+  .hero .intro { margin-top: 28px; font-size: 19px; max-width: 30ch; }
+  .index { margin-top: auto; padding-top: 48px; list-style: none; font-size: 15px; }
+  .index li { border-bottom: 1px solid var(--line); }
+  .index a { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; text-decoration: none; transition: padding .2s; }
+  .index a:hover { padding-left: 8px; }
+  .index span { color: var(--muted); font-size: 13.5px; }
+  .hero-contact { margin-top: 28px; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .hero-contact a { text-decoration: none; }
+  .hero-contact a:hover { color: var(--ink); }
+  .hero-art { background: #111; overflow: hidden; }
+  .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
-    /* ── CURSOR ── */
-    #cursor {
-      position: fixed;
-      width: 10px; height: 10px;
-      background: var(--white);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%,-50%);
-      transition: width 0.25s, height 0.25s;
-      mix-blend-mode: difference;
-    }
-    #cursor.grow { width: 48px; height: 48px; }
+  /* ── Sections ── */
+  section.block { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.6rem 2.5rem;
-    }
+  /* ── Project (mirrors the portfolio project pages) ── */
+  .proj { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
+  .info { position: sticky; top: 100px; }
+  .num { font-family: "League Spartan", sans-serif; color: var(--accent); font-size: 15px; margin-bottom: 10px; }
+  .info h2 { font-size: 38px; margin-bottom: 8px; }
+  .meta { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+  .info p { font-size: 16px; }
+  .info ul { margin-top: 18px; padding-left: 18px; font-size: 15px; }
+  .info li { margin-bottom: 6px; }
+  .info li strong { font-weight: 600; }
+  .tools { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tools span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 
-    .nav-logo {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--black);
-      background: var(--white);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      padding: 0.45rem 1rem;
-      border-radius: 100px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-logo:hover { background: var(--accent2); }
+  .grid { display: grid; gap: 12px; }
+  .grid figure { background: var(--card); overflow: hidden; position: relative; cursor: zoom-in; min-height: 200px; }
+  .grid figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .grid figure:hover img { transform: scale(1.025); }
+  .grid figure.render img { object-fit: contain; padding: 24px; }
+  .grid figcaption { position: absolute; left: 0; bottom: 0; font-size: 12px; background: #fff; padding: 4px 10px 3px 0; }
+  .g-dicarlo { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 340px 260px; }
+  .g-dicarlo .a { grid-column: 1 / 3; }
 
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 2.25rem;
-      align-items: center;
-    }
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 300;
-      color: var(--dim);
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--white); }
-    .nav-links .nav-accent { color: var(--accent2); font-weight: 400; }
-    .nav-links .nav-accent:hover { color: #f08040; }
+  .g-bb8 { grid-template-columns: 1fr 1fr; grid-template-rows: 400px 320px; }
+  .g-bb8 .d { grid-column: 1 / 3; }
+  .g-hand { grid-template-columns: 1.2fr 1fr; grid-template-rows: 300px 300px; }
+  .g-hand .a { grid-row: 1 / 3; }
+  .g-lamp { grid-template-rows: 300px 380px; }
 
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 2.5rem 4rem;
-    }
+  /* ── More work ── */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+  .card { border: 1px solid var(--line); padding: 28px; }
+  .card h3 { font-size: 22px; margin-bottom: 4px; }
+  .card .meta { margin-bottom: 14px; }
+  .card ul { padding-left: 18px; font-size: 15px; }
+  .card li { margin-bottom: 5px; }
+  h2.section-title { font-size: 44px; margin-bottom: 36px; }
 
-    .hero-eyebrow {
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--dim);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .eyebrow-line { width: 32px; height: 1px; background: var(--dimmer); }
+  /* ── Art ── */
+  .art { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: 300px 300px; gap: 12px; }
+  .art figure { background: #111; overflow: hidden; cursor: zoom-in; }
+  .art figure:first-child { grid-row: 1 / 3; }
+  .art img { width: 100%; height: 100%; object-fit: cover; }
 
-    .hero-headline {
-      font-size: clamp(3.5rem, 7.5vw, 7.5rem);
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--white);
-      margin-bottom: 5rem;
-    }
+  /* ── About ── */
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+  .about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; background: var(--card); }
+  .about .lead { font-size: 22px; line-height: 1.4; margin-bottom: 20px; }
+  .about p { font-size: 16px; max-width: 62ch; }
+  .facts { margin-top: 28px; border-top: 1px solid var(--line); font-size: 15px; }
+  .facts div { display: grid; grid-template-columns: 140px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--muted); }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-size: 15px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { opacity: .85; }
 
-    .hero-top {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: end;
-      margin-bottom: 5rem;
-    }
+  footer { padding: 36px 0; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; }
 
-    .hero-headline { margin-bottom: 0; }
+  /* ── Lightbox ── */
+  #lb { position: fixed; inset: 0; background: rgba(15,15,15,.92); display: none; align-items: center; justify-content: center; z-index: 100; cursor: zoom-out; padding: 40px; }
+  #lb.open { display: flex; }
+  #lb img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
 
-    .hero-tagline {
-      padding-bottom: 0.35rem;  /* align to headline baseline */
-    }
+  @media (max-width: 400px) { .nav-links li:first-child { display: none; } }
 
-    .hero-tagline-text {
-      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
-      font-weight: 300;
-      color: var(--dim);
-      line-height: 1.7;
-      letter-spacing: -0.01em;
-      border-left: 1px solid var(--border2);
-      padding-left: 2rem;
-    }
-
-    .hero-tagline-text em {
-      font-style: italic;
-      font-family: 'Instrument Serif', serif;
-      color: var(--accent2);
-    }
-
-    /* ── PROJECT ROWS ── */
-    #proj-list { border-top: 1px solid var(--border2); }
-
-    .proj-row {
-      display: flex;
-      align-items: stretch;
-      border-bottom: 1px solid var(--border2);
-      cursor: none;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-      overflow: hidden;
-    }
-    .proj-row::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.45s cubic-bezier(0.76,0,0.24,1);
-      z-index: 0;
-    }
-    .proj-row:hover::before { transform: scaleX(1); }
-
-    .proj-row-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 1.5rem 0;
-      gap: 2rem;
-    }
-    .proj-row-left {
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-      flex: 1;
-    }
-    .proj-year {
-      font-size: 11px;
-      color: var(--dimmer);
-      letter-spacing: 0.06em;
-      min-width: 40px;
-      flex-shrink: 0;
-    }
-    .proj-name {
-      font-size: clamp(1.4rem, 3vw, 2.25rem);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      color: var(--white);
-      line-height: 1;
-    }
-    .proj-row-right {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-shrink: 0;
-    }
-    .proj-type {
-      font-size: 11px;
-      color: var(--dim);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .proj-arrow {
-      font-size: 1.4rem;
-      color: var(--white);
-      transition: transform 0.3s;
-    }
-    .proj-row:hover .proj-arrow { transform: rotate(-45deg); }
-
-    /* Cursor preview */
-    .proj-preview {
-      position: fixed;
-      width: 320px; height: 200px;
-      border-radius: 6px;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 50;
-      opacity: 0;
-      transform: scale(0.92) rotate(-2deg);
-      transition: opacity 0.3s, transform 0.3s;
-    }
-    .proj-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .proj-preview.visible { opacity: 1; transform: scale(1) rotate(-1deg); }
-
-    /* ── SECTION WRAPPER ── */
-    .section {
-      padding: 6rem 2.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .section-label {
-      font-size: 11px;
-      font-weight: 300;
-      color: var(--dim);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 24px; height: 1px;
-      background: var(--dimmer);
-    }
-
-    /* ── PROJECT CAROUSEL SECTION ── */
-    .proj-section {
-      border-top: 1px solid var(--border);
-    }
-
-    .proj-section-inner {
-      padding: 5rem 2.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Top meta row */
-    .proj-meta-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      gap: 2rem;
-    }
-    .proj-meta-left { display: flex; align-items: baseline; gap: 1.25rem; }
-    .proj-section-year {
-      font-size: 11px;
-      color: var(--dimmer);
-      letter-spacing: 0.08em;
-    }
-    .proj-section-title {
-      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
-      font-weight: 300;
-      letter-spacing: -0.025em;
-      color: var(--white);
-    }
-    .proj-section-type {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent2);
-    }
-
-    /* Side-by-side: carousel left, info right */
-    .proj-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    /* Left column: must be constrained so carousel never bleeds */
-    .proj-layout > div:first-child {
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    /* Carousel outer shell — sets height via aspect-ratio so it's always correct */
-    .carousel-wrap {
-      position: relative;
-      border-radius: 4px;
-      background: #161616;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;   /* the one true clip boundary */
-    }
-
-    /* Track: absolutely fills the wrap, slides laid out horizontally */
-    .carousel-track {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      /* width set by JS to total-slides × 100% */
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.76,0,0.24,1);
-    }
-
-    /* Every slide: fills exactly one "slot" in the track */
-    .carousel-slide,
-    .carousel-slide-contain,
-    .carousel-slide-placeholder {
-      flex: 0 0 auto;   /* JS sets explicit pixel width */
-      height: 100%;
-      display: block;
-      background: #161616;
-      object-fit: contain;
-      object-position: center;
-    }
-
-    .carousel-slide-contain {
-      padding: 1.25rem;
-    }
-
-    .carousel-slide-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(242,240,235,0.04);
-      color: var(--dimmer);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* Carousel controls */
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 0.85rem;
-    }
-    .carousel-dots { display: flex; gap: 6px; }
-    .carousel-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: var(--dimmer);
-      border: none; cursor: none; padding: 0;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .carousel-dot.active { background: var(--white); transform: scale(1.4); }
-    .carousel-arrows { display: flex; gap: 0.5rem; }
-    .carousel-arrow {
-      background: transparent;
-      border: 1px solid var(--border2);
-      color: var(--dim);
-      width: 32px; height: 32px;
-      border-radius: 2px;
-      cursor: none;
-      font-size: 15px;
-      display: flex; align-items: center; justify-content: center;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .carousel-arrow:hover { border-color: var(--white); color: var(--white); }
-
-    /* Info panel (right side) */
-    .proj-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      padding-top: 0.25rem;
-    }
-    .proj-desc {
-      font-size: 14px;
-      color: var(--dim);
-      line-height: 1.8;
-    }
-    .proj-desc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 0.75rem;
-    }
-    .badge-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent2);
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%,100%{ transform:scale(1); opacity:1; }
-      50%{ transform:scale(1.5); opacity:0.5; }
-    }
-    .proj-desc p { margin-bottom: 0; }
-
-    .proj-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .proj-tag {
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      padding: 0.2rem 0.6rem;
-      border: 1px solid var(--border2);
-      color: var(--dim);
-      border-radius: 2px;
-    }
-    .proj-details {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--border);
-    }
-    .proj-detail-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-      gap: 1rem;
-      font-size: 13px;
-    }
-    .proj-detail-key {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      flex-shrink: 0;
-    }
-    .proj-detail-val { color: var(--dim); text-align: right; font-size: 13px; }
-
-    /* ── ABOUT ── */
-    #about { border-top: 1px solid var(--border); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 260px 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .about-portrait {
-      position: sticky;
-      top: 6rem;
-      border-radius: 4px;
-      overflow: hidden;
-      aspect-ratio: 3/4;
-    }
-    .about-portrait img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      filter: grayscale(20%);
-      transition: filter 0.4s;
-    }
-    .about-portrait:hover img { filter: grayscale(0%); }
-
-    .about-statement {
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-      font-weight: 300;
-      letter-spacing: -0.025em;
-      line-height: 1.35;
-      color: var(--white);
-      margin-bottom: 2rem;
-    }
-    .about-statement em {
-      font-style: italic;
-      color: var(--accent2);
-      font-family: 'Instrument Serif', serif;
-    }
-    .about-body { font-size: 15px; color: var(--dim); line-height: 1.8; }
-
-    .about-details { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
-    .detail-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
-      gap: 1rem;
-    }
-    .detail-key {
-      font-size: 10px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      flex-shrink: 0;
-    }
-    .detail-val { font-size: 13.5px; color: var(--white); text-align: right; }
-
-    /* ── SKILLS ── */
-    #skills { border-top: 1px solid var(--border); }
-    .skills-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--border);
-    }
-    .skill-block {
-      padding: 1.75rem 2rem;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.2s;
-    }
-    .skill-block:nth-child(3n) { border-right: none; }
-    .skill-block:nth-last-child(-n+3) { border-bottom: none; }
-    .skill-block:hover { background: rgba(242,240,235,0.03); }
-    .skill-cat {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 1rem;
-      font-weight: 400;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-tag { font-size: 13px; color: var(--dim); }
-    .skill-tag::after { content: '·'; margin-left: 0.5rem; color: var(--dimmer); }
-    .skill-tag:last-child::after { content: ''; }
-
-    /* ── EXPERIENCE ── */
-    #experience { border-top: 1px solid var(--border); }
-    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
-    .exp-col-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--dimmer);
-      margin-bottom: 2rem;
-    }
-    .tl { display: flex; flex-direction: column; }
-    .tl-item {
-      display: flex;
-      gap: 1.5rem;
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 0;
-    }
-    .tl-item:last-child { border-bottom: 1px solid var(--border); }
-    .tl-num { font-size: 11px; color: var(--dimmer); min-width: 20px; padding-top: 3px; flex-shrink: 0; }
-    .tl-date { font-size: 11px; color: var(--dimmer); margin-bottom: 0.25rem; }
-    .tl-title { font-size: 1rem; font-weight: 400; color: var(--white); margin-bottom: 0.2rem; }
-    .tl-org { font-size: 12px; color: var(--accent2); margin-bottom: 0.5rem; }
-    .tl-org-sage { color: #6aaa72; }
-    .tl-org-gold { color: #c4a040; }
-    .tl-desc { font-size: 13px; color: var(--dim); line-height: 1.65; }
-
-    /* ── ARTWORK ── */
-    #artwork { border-top: 1px solid var(--border); }
-    .artwork-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1.6fr;
-      gap: 10px;
-      align-items: start;
-    }
-    .art-card { border-radius: 4px; overflow: hidden; background: #1a1a1a; }
-    .art-card img {
-      width: 100%; display: block;
-      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1), filter 0.4s;
-      filter: grayscale(15%);
-    }
-    .art-card:hover img { transform: scale(1.03); filter: grayscale(0%); }
-
-    /* ── CONTACT ── */
-    #contact { border-top: 1px solid var(--border); background: var(--ink); }
-    .contact-section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
-    .contact-heading {
-      font-size: clamp(3rem, 6vw, 6rem);
-      font-weight: 300;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      color: var(--white);
-      margin-bottom: 4rem;
-      max-width: 700px;
-    }
-    .contact-heading em { font-style: italic; font-family: 'Instrument Serif', serif; color: var(--accent2); }
-    .contact-links { display: flex; flex-direction: column; border-top: 1px solid var(--border2); }
-    .cl {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--dim);
-      font-size: 15px;
-      transition: color 0.2s;
-      cursor: none;
-    }
-    .cl:hover { color: var(--white); }
-    .cl-arrow { font-size: 1rem; transition: transform 0.25s; }
-    .cl:hover .cl-arrow { transform: rotate(-45deg); }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--ink);
-    }
-    footer span { font-size: 12px; color: var(--dimmer); letter-spacing: 0.04em; }
-
-    /* ── FADE UP ── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .fade-up.visible { opacity: 1; transform: none; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      nav { padding: 1.25rem 1.5rem; }
-      .nav-links { gap: 1.25rem; }
-      #hero, .section, .proj-section-inner, .contact-section { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .hero-top { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-tagline-text { border-left: none; padding-left: 0; border-top: 1px solid var(--border2); padding-top: 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .about-portrait { position: static; aspect-ratio: 4/3; max-height: 300px; }
-      .proj-layout { grid-template-columns: 1fr; }
-      .carousel-slide-contain { padding: 0.75rem; }
-      .artwork-grid { grid-template-columns: 1fr; }
-      body { cursor: auto; }
-      #cursor { display: none; }
-    }
-  </style>
+  /* ── Mobile ── */
+  @media (max-width: 880px) {
+    .wrap { padding: 0 20px; }
+    .nav-links { gap: 14px; font-size: 13px; }
+    .brand { font-size: 16px; }
+    .nav-links .btn-sm { padding: 5px 11px; }
+    .nav-links .hide-sm { display: none; }
+    .hero { grid-template-columns: 1fr; max-height: none; }
+    .hero-left { padding: 48px 20px 40px; }
+    .hero-art { height: 420px; order: -1; }
+    .proj, .about { grid-template-columns: 1fr; gap: 32px; }
+    .info { position: static; }
+    .g-dicarlo, .g-bb8, .g-hand, .g-lamp, .art { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
+    .g-dicarlo .a, .g-bb8 .d { grid-column: 1 / 3; }
+    .g-hand .a, .art figure:first-child { grid-row: auto; grid-column: 1 / 3; }
+    .g-lamp figure { grid-column: 1 / 3; }
+    .cards { grid-template-columns: 1fr; }
+    .about img { max-width: 260px; }
+    section.block { padding: 64px 0; }
+  }
+</style>
 </head>
 <body>
 
-  <div id="cursor"></div>
-  <div class="proj-preview" id="projPreview"><div id="projPreviewInner"></div></div>
-
-  <!-- ── NAV ── -->
-  <nav>
-    <a href="#hero" class="nav-logo">.jdl</a>
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Jeremy De Leon</a>
     <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#experience">experience</a></li>
-      <li><a href="#artwork">artwork</a></li>
-      <li><a href="#contact">contact</a></li>
-      <li><a href="JeremyDeLeon_Resume.pdf" target="_blank" class="nav-accent">resume ↗</a></li>
+      <li><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#art">Art</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="JeremyDeLeon_Resume.pdf" target="_blank" class="btn-sm">Resume ↗</a></li>
     </ul>
-  </nav>
+  </div>
+</nav>
 
-  <!-- ── HERO ── -->
-  <section id="hero">
-    <div class="hero-eyebrow fade-up">
-      <div class="eyebrow-line"></div>
-      mechanical engineer · artist
+<!-- ── HERO ── -->
+<header class="hero" id="top">
+  <div class="hero-left">
+    <h1>Jeremy<br>De Leon</h1>
+    <div class="sub">Mechanical Engineering, UCLA · Class of 2028</div>
+    <p class="intro">I design mechanisms and products, then take them from CAD to the machined, printed, working part.</p>
+    <ul class="index" id="work-index">
+      <li><a href="#dicarlo">Tool Exchange Mechanism<span>Di Carlo Lab</span></a></li>
+      <li><a href="#bb8">Bruin BB-8<span>ASME X1 Robotics</span></a></li>
+      <li><a href="#hand">Bionic Hand<span>Personal project</span></a></li>
+      <li><a href="#petalux">Petalux Flower Lamp<span>Team project</span></a></li>
+      <li><a href="#more">More work<span>ANEUVO · RoMeLa · Rocket</span></a></li>
+      <li><a href="#art">Artwork<span>Paintings &amp; drawings</span></a></li>
+    </ul>
+    <div class="hero-contact">
+      <a href="mailto:jeremylldeleon@gmail.com">jeremylldeleon@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/jeremy-de-leon" target="_blank">linkedin.com/in/jeremy-de-leon</a>
     </div>
-    <div class="hero-top">
-      <h1 class="hero-headline fade-up">
-        hi, i'm jeremy,<br>
-        thanks for stopping by.
-      </h1>
-      <div class="hero-tagline fade-up">
-        <p class="hero-tagline-text">
-          mechanical engineer, roboticist, and artist<br>
-          designing machines that move with<br>
-          <em>precision, purpose, and personality.</em>
-        </p>
+  </div>
+  <div class="hero-art"><img src="img/art-clock.jpg" alt="Charcoal drawing of a hand holding a melting clock"></div>
+</header>
+
+<main id="work">
+
+  <!-- ── 01 DI CARLO ── -->
+  <section class="block" id="dicarlo">
+    <div class="wrap proj">
+      <div class="info">
+        <div class="num">01</div>
+        <h2>Tool Exchange Mechanism</h2>
+        <div class="meta">Di Carlo Lab, AI Benchtop Robot · Jan–Jun 2026</div>
+        <p>Toolhead swap mechanism for a benchtop lab robot. I designed it in Fusion 360 and machined the parts myself on the CNC, manual mill, and lathe.</p>
+        <ul>
+          <li>Toolhead swaps in <strong>under 30 seconds</strong></li>
+          <li><strong>0.05 mm</strong> assembly tolerance</li>
+          <li>Reliability up <strong>80%</strong> over 3 iterations, from failure analysis and tolerance stack-up</li>
+          <li>Servo selection and integration, GD&amp;T drawings per ASME Y14.5</li>
+        </ul>
+        <div class="tools"><span>Fusion 360</span><span>CNC</span><span>Manual mill</span><span>Lathe</span><span>GD&amp;T</span></div>
+      </div>
+      <div class="grid g-dicarlo">
+        <figure class="a render"><img src="img/dicarlo-exploded.png" alt="Exploded assembly of the toolhead exchange mechanism"><figcaption>Exploded assembly</figcaption></figure>
+        <figure><img src="img/dicarlo-part.jpg" alt="Machined aluminum part"><figcaption>Machined part</figcaption></figure>
+        <figure><img src="img/dicarlo-machining.gif" alt="CNC machining in progress"></figure>
+        <figure><img src="img/dicarlo-tools.jpg" alt="Tool setup for the CNC mill"></figure>
+        <figure><img src="img/dicarlo-mill.jpg" alt="CNC mill in the UCLA machine shop"></figure>
       </div>
     </div>
+  </section>
 
-    <!-- ── PROJECT LIST ── -->
-    <div id="projects">
-      <div id="proj-list">
-        <a class="proj-row fade-up" href="#proj-dicarlo" data-preview="dicarlo_machining.gif">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2026</span>
-              <span class="proj-name">ebot bio — ai benchtop robot</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">Research · Di Carlo Lab</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
+  <!-- ── 02 BB-8 ── -->
+  <section class="block" id="bb8">
+    <div class="wrap proj">
+      <div class="info">
+        <div class="num">02</div>
+        <h2>Bruin BB-8</h2>
+        <div class="meta">ASME X1 Robotics · Sep 2025–Jun 2026</div>
+        <p>Spherical rolling robot. Omni-wheels inside drive the shell, and the head is held on magnetically. I worked on the magnet-coupled mechanism that moves the head.</p>
+        <ul>
+          <li>3-axis head articulation, independent of the chassis</li>
+          <li><strong>±0.25 mm</strong> interface tolerances, found through testing</li>
+          <li><strong>1.5–2×</strong> factor of safety, checked with FEA</li>
+          <li>Integrated drive motors and IMU for stabilization</li>
+        </ul>
+        <div class="tools"><span>SolidWorks</span><span>FEA</span><span>Magnetic coupling</span><span>IMU</span></div>
+      </div>
+      <div class="grid g-bb8">
+        <figure><img src="img/bb8-build.jpg" alt="BB-8 internal chassis build" style="object-position:center 40%"></figure>
+        <figure class="render"><img src="img/bb8-sphere.png" alt="BB-8 sphere CAD render"></figure>
+        <figure class="d render"><img src="img/bb8-diagram.png" alt="BB-8 full assembly diagram"></figure>
+      </div>
+    </div>
+  </section>
 
-        <a class="proj-row fade-up" href="#proj-bb8" data-preview="bb8_build.jpg">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2025</span>
-              <span class="proj-name">bruin bb-8</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">Robotics · X1 Robotics</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
+  <!-- ── 03 BIONIC HAND ── -->
+  <section class="block" id="hand">
+    <div class="wrap proj">
+      <div class="info">
+        <div class="num">03</div>
+        <h2>Bionic Hand</h2>
+        <div class="meta">Personal project</div>
+        <p>Arduino-controlled hand with servo-driven fingers. Designed in SolidWorks and 3D printed.</p>
+        <ul>
+          <li>Servos on the base pull the fingers closed</li>
+          <li>2D drawings with GD&amp;T callouts for the printed parts</li>
+        </ul>
+        <div class="tools"><span>SolidWorks</span><span>Arduino</span><span>C++</span><span>3D printing</span></div>
+      </div>
+      <div class="grid g-hand">
+        <figure class="a render"><img src="img/hand-prototype.png" alt="Bionic hand prototype"><figcaption>Prototype</figcaption></figure>
+        <figure class="render"><img src="img/hand-assembly.png" alt="Bionic hand SolidWorks assembly"><figcaption>Assembly</figcaption></figure>
+        <figure class="render"><img src="img/hand-part.png" alt="Bionic hand component CAD"></figure>
+      </div>
+    </div>
+  </section>
 
-        <a class="proj-row fade-up" href="#proj-petalux" data-preview="petalux_petal.jpg">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2026</span>
-              <span class="proj-name">petalux — motorized flower lamp</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">Mechatronics · Creative Labs</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
+  <!-- ── 04 PETALUX ── -->
+  <section class="block" id="petalux">
+    <div class="wrap proj">
+      <div class="info">
+        <div class="num">04</div>
+        <h2>Petalux Flower Lamp</h2>
+        <div class="meta">UCLA Creative Labs · Apr–Jun 2026</div>
+        <p>Lamp with petals that open and close from a phone app. I led the 10-person team and did the mechanical design.</p>
+        <ul>
+          <li>BLE app talking to ESP32 controls</li>
+          <li>Checked gear and linkage clearances in Fusion so the petals don't bind</li>
+        </ul>
+        <div class="tools"><span>Fusion 360</span><span>ESP32</span><span>BLE</span><span>3D printing</span></div>
+      </div>
+      <div class="grid g-lamp">
+        <figure class="render"><img src="img/petalux-components.jpg" alt="Petalux full assembly and individual components"></figure>
+        <figure><img src="img/petalux-cad.jpg" alt="Petalux petal mechanism in Fusion 360"></figure>
+      </div>
+    </div>
+  </section>
 
-        <a class="proj-row fade-up" href="#proj-rocket">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2024</span>
-              <span class="proj-name">hybrid rocket</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">Aerospace · Rocket Project</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
+  <!-- ── MORE WORK ── -->
+  <section class="block" id="more">
+    <div class="wrap">
+      <div class="label">Experience</div>
+      <h2 class="section-title">More work</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Wearable Device Cable Clip</h3>
+          <div class="meta">ANEUVO · Mechanical Engineering Intern · Jun–Sep 2026</div>
+          <ul>
+            <li>Press-fit clip in SolidWorks for a wearable neurostimulation device</li>
+            <li>Eliminated a spring through iterative DFM, cutting part count and cost</li>
+            <li>Injection molding constraints (wall thickness, draft) for single-part production</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Motorized Winch &amp; Frame</h3>
+          <div class="meta">RoMeLa Robotics Lab · Research Intern · Jun 2026–Present</div>
+          <ul>
+            <li>Concept to prototype, validated over <strong>10+</strong> lift cycles</li>
+            <li>Motor torque and frame sized by hand calcs and SolidWorks to a <strong>2.5×</strong> factor of safety</li>
+            <li>Fail-safe cable routing; instrumented a biped stabilization test stand</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hybrid Rocket Airframe</h3>
+          <div class="meta">UCLA Rocket Project · Mechanical Engineer · Sep 2024–Jun 2025</div>
+          <ul>
+            <li>3-section carbon fiber airframe, 45°/0° ply layup, <strong>1.5×</strong> margin via FEA</li>
+            <li>Laser-cut centering rings within <strong>±0.5 mm</strong></li>
+            <li>Avionics bay housing for a successful flight to <strong>1,804 ft</strong> apogee</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>MEP Design Packages</h3>
+          <div class="meta">Affiliated Engineers · Mechanical Engineering Intern · Jun–Sep 2025</div>
+          <ul>
+            <li>Engineer markups into 3D Revit models across <strong>8+</strong> design packages</li>
+            <li>Revit + Bluebeam workflow cut documentation errors by <strong>20%</strong></li>
+            <li>Cross-discipline coordination reduced RFIs by <strong>15%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <a class="proj-row fade-up" href="#proj-bionic" data-preview="bionic_prototype.png">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2024</span>
-              <span class="proj-name">bionic hand</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">Assistive Tech · Design</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="proj-row fade-up" href="#proj-ant">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2024</span>
-              <span class="proj-name">ant colony simulation</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">MATLAB · Simulation</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="proj-row fade-up" href="#proj-pill">
-          <div class="proj-row-inner">
-            <div class="proj-row-left">
-              <span class="proj-year">2024</span>
-              <span class="proj-name">automated pill dispenser</span>
-            </div>
-            <div class="proj-row-right">
-              <span class="proj-type">SolidWorks · DFM</span>
-              <span class="proj-arrow">→</span>
-            </div>
-          </div>
-        </a>
+  <!-- ── ART ── -->
+  <section class="block" id="art">
+    <div class="wrap">
+      <div class="label">Outside engineering</div>
+      <h2 class="section-title">Artwork</h2>
+      <div class="art">
+        <figure><img src="img/art-clock.jpg" alt="Charcoal drawing of a hand holding a melting clock"></figure>
+        <figure><img src="img/art-blue.jpg" alt="Blue oil painting of hands holding fabric"></figure>
+        <figure><img src="img/art-space.jpg" alt="Digital painting of an asteroid with Earth rising"></figure>
       </div>
     </div>
   </section>
 
   <!-- ── ABOUT ── -->
-  <div id="about">
-    <div class="section">
-      <div class="section-label fade-up">about</div>
-      <div class="about-grid">
-        <div class="fade-up">
-          <p class="about-statement">
-            I design systems that are precise by intent, not by accident —<em> from sketch to finished part.</em>
-          </p>
-          <p class="about-body">
-            I'm a Mechanical Engineering student at UCLA with hands-on experience across the full design-to-manufacture pipeline: FEA in ANSYS, GD&T drawings, CNC and lathe machining, composite layups, and multi-part CAD assemblies in Fusion 360, SolidWorks, and Onshape.<br><br>
-            Outside the machine shop I'm involved in ASME robotics, UCLA Creative Labs as a project lead, Theta Tau, X1 Robotics, and Pilipinos in Engineering.
-          </p>
-        </div>
-        <div class="about-portrait fade-up">
-          <img src="jeremy_portrait.jpeg" alt="Jeremy De Leon" />
-        </div>
-        <div class="about-details fade-up">
-          <div class="detail-row">
-            <span class="detail-key">University</span>
-            <span class="detail-val">UCLA — Class of 2028</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Major</span>
-            <span class="detail-val">B.S. Mechanical Engineering</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Location</span>
-            <span class="detail-val">Los Angeles, CA</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Coursework</span>
-            <span class="detail-val">Dynamics · Mechanisms · Thermo · Manufacturing · CAD</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Activities</span>
-            <span class="detail-val">Theta Tau · Creative Labs · Rocket Project · X1 Robotics · PIE</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Status</span>
-            <span class="detail-val" style="color:var(--accent2);">open to internships &amp; co-ops — 2027</span>
-          </div>
+  <section class="block" id="about">
+    <div class="wrap about">
+      <img src="img/portrait.jpg" alt="Portrait of Jeremy De Leon">
+      <div>
+        <div class="label">About</div>
+        <p class="lead">I'm a mechanical engineering student at UCLA who likes owning a part from the first sketch to the finished, tested piece.</p>
+        <p>My work spans mechanism design, design for manufacturing, and hands-on fabrication: CAD in SolidWorks and Fusion 360, FEA, GD&amp;T drawings, and machining on CNC mills and lathes. Outside of engineering I paint and draw.</p>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>B.S. Mechanical Engineering, UCLA — June 2028</dd></div>
+          <div><dt>Looking for</dt><dd>Internships &amp; co-ops, 2027</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks, Fusion 360, Onshape, ANSYS, MATLAB, Python, C++</dd></div>
+          <div><dt>Activities</dt><dd>Theta Tau, Pilipinos in Engineering, Pilipino Cultural Night</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="mailto:jeremylldeleon@gmail.com">Email me</a>
+          <a class="btn" href="JeremyDeLeon_Resume.pdf" target="_blank">Resume ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/jeremy-de-leon" target="_blank">LinkedIn ↗</a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════════════════════════════════════
-       PROJECT CAROUSELS
-  ════════════════════════════════════ -->
+</main>
 
-  <!-- ── 1. DI CARLO LAB ── -->
-  <div id="proj-dicarlo" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2026</span>
-          <h2 class="proj-section-title">ebot bio — ai benchtop robot</h2>
-        </div>
-        <span class="proj-section-type">Research · Di Carlo Lab</span>
-      </div>
+<footer>
+  <div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div>
+</footer>
 
-      <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-dicarlo">
-              <img class="carousel-slide" src="dicarlo_machining.gif" alt="CNC machining in action" />
-              <img class="carousel-slide-contain" src="dicarlo_cad_nobg.png" alt="Exploded CAD — toolhead exchange mechanism" />
-              <img class="carousel-slide" src="slide_part.jpeg"  alt="CNC-machined aluminum flanged housing" />
-              <img class="carousel-slide" src="slide_tools.jpeg" alt="12-tool setup on Haas Mini Mill" />
-              <img class="carousel-slide" src="slide_cnc.jpeg"   alt="Haas Mini Mill — UCLA machine shop" />
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-dicarlo"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('dicarlo',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('dicarlo', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">jan 2026 – june 2026</div>
-            <p>Designed and manufactured a modular toolhead exchange system for a benchtop bioassay robot integrating LLM-driven automation — miniaturizing and automating full microfluidic workflows. All structural components were machined in-house on Haas CNC mills and lathes from 6061-T6 aluminum and stainless steel, holding 0.05 mm assembly tolerance. Improved reliability by 80% across 3 design iterations through failure analysis and tolerance stack-up refinement.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">Fusion 360</span>
-            <span class="proj-tag">GD&amp;T</span>
-            <span class="proj-tag">CNC Milling</span>
-            <span class="proj-tag">Manual Lathe</span>
-            <span class="proj-tag">6061-T6 Al</span>
-            <span class="proj-tag">Stainless Steel</span>
-            <span class="proj-tag">3D Printing</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Role</span>
-              <span class="proj-detail-val">Undergraduate Researcher — CAD &amp; Manufacturing</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Lab</span>
-              <span class="proj-detail-val">UCLA Di Carlo Lab</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Key Spec</span>
-              <span class="proj-detail-val">0.05 mm assembly tolerance · &lt;30 s toolhead swap</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div id="lb" aria-hidden="true"><img alt=""></div>
 
-  <!-- ── 2. BRUIN BB-8 ── -->
-  <div id="proj-bb8" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2025</span>
-          <h2 class="proj-section-title">bruin bb-8</h2>
-        </div>
-        <span class="proj-section-type">Robotics · X1 Robotics / ASME</span>
-      </div>
-
-            <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-bb8">
-              <img class="carousel-slide" src="bb8_build.jpg" alt="Bruin BB-8 physical build" />
-              <img class="carousel-slide-contain" src="bb8_cad.jpg" alt="BB-8 internal drivetrain CAD" />
-              <img class="carousel-slide-contain" src="bb8_sphere.jpg" alt="BB-8 full sphere CAD render" />
-              <img class="carousel-slide-contain" src="bb8_diagram.jpg" alt="BB-8 full assembly diagram" />
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-bb8"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('bb8',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('bb8', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">sept 2025 – june 2026</div>
-            <p>Designed an internal articulation arm for a holonomic spherical robot inspired by BB-8. The robot uses omni-wheels for holonomic movement inside the shell, with a magnetically-attached head actuated by the internal arm. Validated structural integrity of 6061-T6 aluminum components via FEA with a 1.5–2× factor of safety before manufacturing.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">SolidWorks</span>
-            <span class="proj-tag">FEA</span>
-            <span class="proj-tag">6061-T6 Al</span>
-            <span class="proj-tag">GD&amp;T</span>
-            <span class="proj-tag">Holonomic Drive</span>
-            <span class="proj-tag">Magnetic Coupling</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Role</span>
-              <span class="proj-detail-val">Mechanical Engineer</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Org</span>
-              <span class="proj-detail-val">ASME UCLA · X1 Robotics</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Key Spec</span>
-              <span class="proj-detail-val">253mm radial distance · ±0.25mm tolerance</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-  <!-- ── 3. PETALUX ── -->
-  <div id="proj-petalux" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2026</span>
-          <h2 class="proj-section-title">petalux — motorized flower lamp</h2>
-        </div>
-        <span class="proj-section-type">Mechatronics · Creative Labs</span>
-      </div>
-
-            <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-petalux">
-              <img class="carousel-slide-contain" src="petalux_petal.jpg" alt="Petalux petal mechanism — Fusion 360, 20° petal angle" />
-              <img class="carousel-slide" src="petalux_components.jpg" alt="Petalux full assembly, components, and physical prototype" />
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-petalux"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('petalux',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('petalux', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">apr 2026 – june 2026</div>
-            <p>An interactive lamp with servo-actuated petals that open and close on command. As project lead, led a 10-member team across mechanical, electrical, and software subteams. Designed and iterated the petal linkage mechanism in Fusion 360 — including a threaded lead screw, petal bracket, and motor mount — validating gear and linkage clearances for reliable actuation, and oversaw ESP32 controls paired with a BLE mobile app.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">Fusion 360</span>
-            <span class="proj-tag">ESP32</span>
-            <span class="proj-tag">BLE</span>
-            <span class="proj-tag">Servo Actuation</span>
-            <span class="proj-tag">3D Printing</span>
-            <span class="proj-tag">Embedded Control</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Role</span>
-              <span class="proj-detail-val">Project Lead</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Org</span>
-              <span class="proj-detail-val">UCLA Creative Labs</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Mechanism</span>
-              <span class="proj-detail-val">Lead screw · 20° petal actuation</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-  <!-- ── 4. HYBRID ROCKET ── -->
-  <div id="proj-rocket" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2024</span>
-          <h2 class="proj-section-title">hybrid rocket</h2>
-        </div>
-        <span class="proj-section-type">Aerospace · Rocket Project</span>
-      </div>
-
-            <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-rocket">
-              <div class="carousel-slide-placeholder">photos coming soon</div>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-rocket"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('rocket',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('rocket', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">sept 2024 – june 2025</div>
-            <p>Designed a 3-section carbon fiber body tube layup with ±45°/0° plies and reinforced bolted-joint regions. Manufactured plywood engine centering rings via laser-cut ¼" laminations epoxied into ½" structural rings — held within ±0.5 mm tolerance to align the motor tube and reduce thrust misalignment. Validated the layup via FEA to a 1.5× structural margin under peak flight loads, and designed the avionics bay housing that protected recovery electronics on a successful flight to 1,804 ft apogee.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">Carbon Fiber</span>
-            <span class="proj-tag">Composite Layup</span>
-            <span class="proj-tag">Laser Cutting</span>
-            <span class="proj-tag">Structural Analysis</span>
-            <span class="proj-tag">Epoxy Bonding</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Role</span>
-              <span class="proj-detail-val">Mechanical Engineer</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Org</span>
-              <span class="proj-detail-val">UCLA Rocket Project</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Construction</span>
-              <span class="proj-detail-val">CF layup · ±45°/0° plies · 3-section body</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Flight</span>
-              <span class="proj-detail-val">1,804 ft apogee · 1.5× structural margin</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-  <!-- ── 5. BIONIC HAND ── -->
-  <div id="proj-bionic" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2024</span>
-          <h2 class="proj-section-title">bionic hand</h2>
-        </div>
-        <span class="proj-section-type">Assistive Tech · Design</span>
-      </div>
-
-            <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-bionic">
-              <img class="carousel-slide-contain" src="bionic_prototype.png" alt="Bionic hand prototype — servo-driven finger actuation" />
-              <img class="carousel-slide-contain" src="bionic_assembly.png" alt="Bionic hand SolidWorks assembly" />
-              <img class="carousel-slide-contain" src="bionic_parts.png" alt="Bionic hand component CAD" />
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-bionic"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('bionic',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('bionic', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">2024</div>
-            <p>Designed and prototyped an Arduino-controlled bionic hand in SolidWorks, with servos on the base pulling the fingers closed for servo-driven finger articulation. Generated 2D drawings with GD&amp;T callouts to define fabrication tolerances for the 3D-printed components.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">SolidWorks</span>
-            <span class="proj-tag">Arduino</span>
-            <span class="proj-tag">C++</span>
-            <span class="proj-tag">GD&amp;T</span>
-            <span class="proj-tag">Servo Control</span>
-            <span class="proj-tag">3D Printing</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Role</span>
-              <span class="proj-detail-val">Mechanical Design Lead</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Software</span>
-              <span class="proj-detail-val">SolidWorks · Arduino · C++</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-  <!-- ── 6. ANT COLONY ── -->
-  <div id="proj-ant" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2024</span>
-          <h2 class="proj-section-title">ant colony simulation</h2>
-        </div>
-        <span class="proj-section-type">MATLAB · Simulation</span>
-      </div>
-
-            <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-ant">
-              <div class="carousel-slide-placeholder">screenshots coming soon</div>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-ant"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('ant',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('ant', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">2024</div>
-            <p>Built a probabilistic multi-agent simulation in MATLAB across 8 modular functions. Implemented concentration-weighted pheromone gradient steering, stochastic angle updates drawn from N(0,σ), and linear pheromone decay to produce emergent shortest-path discovery across the agent population.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">MATLAB</span>
-            <span class="proj-tag">Multi-Agent Sim</span>
-            <span class="proj-tag">Probabilistic Modeling</span>
-            <span class="proj-tag">Emergent Behavior</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Language</span>
-              <span class="proj-detail-val">MATLAB — 8 modular functions</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Method</span>
-              <span class="proj-detail-val">Pheromone gradient · stochastic N(0,σ)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-  <!-- ── 7. PILL DISPENSER ── -->
-  <div id="proj-pill" class="proj-section">
-    <div class="proj-section-inner">
-      <div class="proj-meta-row fade-up">
-        <div class="proj-meta-left">
-          <span class="proj-section-year">2024</span>
-          <h2 class="proj-section-title">automated pill dispenser</h2>
-        </div>
-        <span class="proj-section-type">SolidWorks · DFM</span>
-      </div>
-
-            <div class="proj-layout fade-up">
-        <div>
-          <div class="carousel-wrap">
-            <div class="carousel-track" id="track-pill">
-              <div class="carousel-slide-placeholder">renders coming soon</div>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="dots-pill"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" onclick="carNav('pill',-1)">&#8249;</button>
-              <button class="carousel-arrow" onclick="carNav('pill', 1)">&#8250;</button>
-            </div>
-          </div>
-        </div>
-        <div class="proj-info">
-          <div class="proj-desc">
-            <div class="proj-desc-badge">2024</div>
-            <p>Designed a 15-part SolidWorks assembly for a dual-hopper pill dispenser in PLA. Applied DFM constraints across variable pill geometries, delivering a compact 22.5×7.5cm footprint optimized for 3D printability with no support-heavy features.</p>
-          </div>
-          <div class="proj-tags">
-            <span class="proj-tag">SolidWorks</span>
-            <span class="proj-tag">DFM</span>
-            <span class="proj-tag">PLA</span>
-            <span class="proj-tag">3D Printing</span>
-          </div>
-          <div class="proj-details">
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Parts</span>
-              <span class="proj-detail-val">15-part assembly</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Footprint</span>
-              <span class="proj-detail-val">22.5 × 7.5 cm</span>
-            </div>
-            <div class="proj-detail-row">
-              <span class="proj-detail-key">Method</span>
-              <span class="proj-detail-val">Dual-hopper · DFM optimized</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-  <!-- ── SKILLS ── -->
-  <div id="skills" style="border-top: 1px solid var(--border);">
-    <div class="section">
-      <div class="section-label fade-up">skills &amp; tools</div>
-      <div class="skills-list fade-up">
-        <div class="skill-block">
-          <div class="skill-cat">CAD &amp; Modeling</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Fusion 360</span><span class="skill-tag">SolidWorks</span><span class="skill-tag">Onshape</span><span class="skill-tag">AutoCAD</span><span class="skill-tag">Revit</span><span class="skill-tag">Bluebeam</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <div class="skill-cat">Analysis</div>
-          <div class="skill-tags">
-            <span class="skill-tag">FEA</span><span class="skill-tag">ANSYS</span><span class="skill-tag">CFD</span><span class="skill-tag">MATLAB</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <div class="skill-cat">Manufacturing</div>
-          <div class="skill-tags">
-            <span class="skill-tag">CNC Milling</span><span class="skill-tag">Manual Lathe</span><span class="skill-tag">3D Printing</span><span class="skill-tag">Laser Cutting</span><span class="skill-tag">CF Layup</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <div class="skill-cat">Engineering Methods</div>
-          <div class="skill-tags">
-            <span class="skill-tag">GD&amp;T</span><span class="skill-tag">FMEA</span><span class="skill-tag">DFM/DFA</span><span class="skill-tag">Injection Molding Design</span><span class="skill-tag">Tolerance Stack-Up</span><span class="skill-tag">Failure Analysis</span><span class="skill-tag">Rapid Prototyping</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <div class="skill-cat">Programming</div>
-          <div class="skill-tags">
-            <span class="skill-tag">MATLAB</span><span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">Arduino IDE</span><span class="skill-tag">Git</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <div class="skill-cat">Fundamentals</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Thermodynamics</span><span class="skill-tag">Fluid Mechanics</span><span class="skill-tag">Dynamics</span><span class="skill-tag">Strength of Materials</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── EXPERIENCE ── -->
-  <div id="experience">
-    <div class="section">
-      <div class="section-label fade-up">experience</div>
-      <div class="exp-grid">
-        <div class="fade-up">
-          <p class="exp-col-label">work &amp; research</p>
-          <div class="tl">
-            <div class="tl-item">
-              <div class="tl-num">01</div>
-              <div class="tl-content">
-                <div class="tl-date">june 2026 – present</div>
-                <div class="tl-title">Research Intern</div>
-                <div class="tl-org">RoMeLa Robotics &amp; Mechanisms Laboratory</div>
-                <p class="tl-desc">Took a motorized winch and aluminum frame system from concept to prototype, validated over 10+ lift cycles. Sized motor torque and frame members via hand calcs and SolidWorks analysis to a 2.5× factor of safety; designed fail-safe cable routing and instrumented a biped stabilization test stand.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-num">02</div>
-              <div class="tl-content">
-                <div class="tl-date">june 2026 – sept 2026</div>
-                <div class="tl-title">Mechanical Engineering Intern</div>
-                <div class="tl-org">ANEUVO</div>
-                <p class="tl-desc">Designed a patient-facing press-fit cable clip in SolidWorks for a wearable neurostimulation medical device. Eliminated a spring component through iterative DFM, cutting part count and cost, and applied injection molding constraints (wall thickness, draft angles) for single-part production.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-num">03</div>
-              <div class="tl-content">
-                <div class="tl-date">jan 2026 – june 2026</div>
-                <div class="tl-title">Undergraduate Researcher — CAD &amp; Manufacturing</div>
-                <div class="tl-org">UCLA Di Carlo Lab</div>
-                <p class="tl-desc">Designed the toolhead exchange mechanism for a benchtop bioassay robot, enabling toolhead swaps in under 30 seconds. Machined parts on CNC, manual mill, and lathe to 0.05 mm assembly tolerance; improved reliability by 80% over 3 iterations.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-num">04</div>
-              <div class="tl-content">
-                <div class="tl-date">apr 2026 – june 2026</div>
-                <div class="tl-title">Project Lead — Petalux</div>
-                <div class="tl-org">UCLA Creative Labs</div>
-                <p class="tl-desc">Led a 10-member team building an interactive servo-actuated flower lamp. Coordinated mechanical, electrical, and software subteams; iterated Fusion 360 petal mechanisms and ESP32 controls with a BLE mobile app.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-num">05</div>
-              <div class="tl-content">
-                <div class="tl-date">june 2025 – sept 2025</div>
-                <div class="tl-title">Mechanical Engineering Intern</div>
-                <div class="tl-org">Affiliated Engineers</div>
-                <p class="tl-desc">Converted engineer markups into 3D Revit models and drawing sets across 8+ MEP design packages. Streamlined the CAD-to-construction workflow with Revit and Bluebeam, cutting documentation errors by 20% and reducing RFIs by 15%.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-num">06</div>
-              <div class="tl-content">
-                <div class="tl-date">sept 2024 – june 2025</div>
-                <div class="tl-title">Mechanical Engineer — Hybrid Rocket</div>
-                <div class="tl-org">UCLA Rocket Project</div>
-                <p class="tl-desc">Designed a 3-section CF body tube layup with ±45°/0° plies. Manufactured laser-cut plywood engine centering rings epoxied into structural laminations.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="fade-up">
-          <p class="exp-col-label">leadership &amp; clubs</p>
-          <div class="tl">
-            <div class="tl-item">
-              <div class="tl-num">01</div>
-              <div class="tl-content">
-                <div class="tl-date">sept 2025 – june 2026</div>
-                <div class="tl-title">Mechanical Engineer — Bruin BB-8</div>
-                <div class="tl-org tl-org-sage">ASME UCLA · X1 Robotics</div>
-                <p class="tl-desc">Designed internal arm for a holonomic spherical robot: 3-axis articulation at 253mm radial distance, SolidWorks modeling, FEA sign-off, and tolerance analysis before manufacturing.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-num">02</div>
-              <div class="tl-content">
-                <div class="tl-date">ongoing</div>
-                <div class="tl-title">Member</div>
-                <div class="tl-org tl-org-gold">Theta Tau · X1 Robotics · PIE · PCN</div>
-                <p class="tl-desc">Active in Theta Tau (engineering professional fraternity), X1 Robotics, Pilipinos in Engineering, and Pilipino Cultural Night.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── ARTWORK ── -->
-  <div id="artwork">
-    <div class="section">
-      <div class="section-label fade-up">artwork</div>
-      <div class="artwork-grid fade-up">
-        <div class="art-card"><img src="art_blue.jpg"  alt="Blue oil painting — hands holding fabric" /></div>
-        <div class="art-card"><img src="art_clock.jpg" alt="Charcoal — melting clock held by hand" /></div>
-        <div class="art-card"><img src="art_space.jpg" alt="Digital — asteroid with Earth rising" /></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── CONTACT ── -->
-  <div id="contact">
-    <div class="contact-section">
-      <h2 class="contact-heading fade-up">let's build<br>something <em>real.</em></h2>
-      <div class="contact-links fade-up">
-        <a href="mailto:jeremylldeleon@gmail.com" class="cl">
-          <span>jeremylldeleon@gmail.com</span><span class="cl-arrow">→</span>
-        </a>
-        <a href="https://linkedin.com/in/jeremy-de-leon" target="_blank" class="cl">
-          <span>linkedin.com/in/jeremy-de-leon</span><span class="cl-arrow">→</span>
-        </a>
-        <a href="https://github.com/jeremydeleon" target="_blank" class="cl">
-          <span>github.com/jeremydeleon</span><span class="cl-arrow">→</span>
-        </a>
-        <a href="JeremyDeLeon_Resume.pdf" target="_blank" class="cl">
-          <span>download resume ↓</span><span class="cl-arrow">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <span>jeremy de leon · mechanical engineering · ucla</span>
-    <span>© 2026</span>
-  </footer>
-
-  <script>
-    // ── Cursor
-    const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top  = e.clientY + 'px';
+<script>
+  // Click any project or art image to view it larger; click again or press Esc to close.
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.grid figure img, .art figure img').forEach(img => {
+    img.parentElement.addEventListener('click', () => {
+      lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
     });
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
-    });
-
-    // ── Cursor image preview on project rows
-    const preview = document.getElementById('projPreview');
-    const previewInner = document.getElementById('projPreviewInner');
-    document.querySelectorAll('.proj-row[data-preview]').forEach(row => {
-      const src = row.getAttribute('data-preview');
-      row.addEventListener('mouseenter', () => {
-        previewInner.innerHTML = `<img src="${src}" />`;
-        preview.classList.add('visible');
-      });
-      row.addEventListener('mousemove', e => {
-        preview.style.left = (e.clientX + 24) + 'px';
-        preview.style.top  = (e.clientY - 80) + 'px';
-      });
-      row.addEventListener('mouseleave', () => preview.classList.remove('visible'));
-    });
-
-    // ── Scroll fade
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 60);
-      });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-
-    // ── Universal carousel engine (pixel-based — immune to % overflow issues)
-    const carousels = {};
-
-    function initCarousel(id, count) {
-      const wrap  = document.querySelector(`#proj-${id} .carousel-wrap`);
-      const track = document.getElementById('track-' + id);
-      const dotsEl = document.getElementById('dots-' + id);
-      if (!wrap || !track) return;
-
-      carousels[id] = { cur: 0, total: count, wrap, track };
-
-      // Size all slides to exactly the wrap's pixel width
-      function resize() {
-        const w = wrap.getBoundingClientRect().width;
-        track.style.width = (w * count) + 'px';
-        track.querySelectorAll(
-          '.carousel-slide, .carousel-slide-contain, .carousel-slide-placeholder'
-        ).forEach(s => { s.style.width = w + 'px'; });
-        // Re-apply current offset in pixels
-        track.style.transition = 'none';
-        track.style.transform = `translateX(-${carousels[id].cur * w}px)`;
-        requestAnimationFrame(() => {
-          track.style.transition = 'transform 0.6s cubic-bezier(0.76,0,0.24,1)';
-        });
-      }
-
-      const ro = new ResizeObserver(resize);
-      ro.observe(wrap);
-      resize(); // initial
-
-      // Dots
-      if (dotsEl) {
-        for (let i = 0; i < count; i++) {
-          const d = document.createElement('button');
-          d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-          d.setAttribute('aria-label', 'Slide ' + (i + 1));
-          d.onclick = () => carGoTo(id, i);
-          dotsEl.appendChild(d);
-        }
-      }
-    }
-
-    function carGoTo(id, n) {
-      const c = carousels[id];
-      if (!c) return;
-      c.cur = (n + c.total) % c.total;
-      const w = c.wrap.getBoundingClientRect().width;
-      c.track.style.transform = `translateX(-${c.cur * w}px)`;
-      document.querySelectorAll('#dots-' + id + ' .carousel-dot')
-        .forEach((d, i) => d.classList.toggle('active', i === c.cur));
-    }
-
-    function carNav(id, dir) { carGoTo(id, (carousels[id]?.cur || 0) + dir); }
-
-    // Init all carousels
-    initCarousel('dicarlo', 5);
-    initCarousel('bb8',     4);
-    initCarousel('petalux', 2);
-    initCarousel('rocket',  1);
-    initCarousel('bionic',  3);
-    initCarousel('ant',     1);
-    initCarousel('pill',    1);
-
-    // Auto-advance multi-slide carousels
-    setInterval(() => carNav('dicarlo', 1), 4500);
-    setInterval(() => carNav('bb8',     1), 5000);
-    setInterval(() => carNav('petalux', 1), 5500);
-  </script>
+  });
+  const close = () => lb.classList.remove('open');
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
 </body>
 </html>
