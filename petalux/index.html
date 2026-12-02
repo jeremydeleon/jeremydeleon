@@ -52,7 +52,6 @@
     <h2><small>01</small>The idea</h2>
     <div class="body">
       <p>Petalux is an interactive lamp: tap a button in a phone app and the petals open or close. It's a small consumer product that needs a mechanism, electronics, and an app to all work together.</p>
-      <p class="todo">Where did the idea come from? Who was it for — a gift, a showcase, the end-of-quarter Creative Labs demo?</p>
     </div>
   </section>
 
@@ -60,7 +59,7 @@
     <h2><small>02</small>Leading the team</h2>
     <div class="body">
       <p>As project lead, I coordinated a 10-person team split into mechanical, electrical, and software subteams, while also doing the mechanical design myself.</p>
-      <p class="todo">How did you keep the subteams in sync (weekly meetings, deadlines, a shared doc)? Any moment where the subteams' work didn't fit together and you had to sort it out?</p>
+      <p>The key decision was defining a <strong>minimum viable product (MVP)</strong> up front: the core lamp that every subteam agreed on and was expected to deliver before anyone worked on special features. With three subteams building in parallel, that shared target kept the mechanism, electronics, and software converging on one working product instead of drifting into separate side projects. Extras only came once the MVP was in place.</p>
     </div>
   </section>
 
@@ -68,7 +67,6 @@
     <h2><small>03</small>The mechanism</h2>
     <div class="body">
       <p>I designed and iterated the petal mechanism in Fusion 360: a threaded lead screw, a petal bracket, and a motor mount, giving 20° of petal actuation. I checked the gear and linkage clearances in CAD so the petals wouldn't bind as they moved.</p>
-      <p class="todo">What changed between iterations? Did the petals ever bind or jam on a printed version, and what fixed it?</p>
       <div class="figs">
         <figure class="render"><img src="../img/petalux-components.jpg" alt="Petalux full assembly and individual components"><figcaption>Assembly &amp; components</figcaption></figure>
         <figure><img src="../img/petalux-cad.jpg" alt="Petal mechanism in Fusion 360 at 20 degrees"><figcaption>Petal motion in Fusion</figcaption></figure>
@@ -80,14 +78,13 @@
     <h2><small>04</small>Electronics &amp; app</h2>
     <div class="body">
       <p>An ESP32 drives the motor, and the phone app talks to it over Bluetooth Low Energy (BLE).</p>
-      <p class="todo">Anything you personally did here, or a challenge between the mechanism and the electronics (e.g. motor torque, fitting the board in the base)?</p>
     </div>
   </section>
 
   <section class="chapter">
     <h2><small>05</small>Result</h2>
     <div class="body">
-      <p class="todo">Did the final lamp work end-to-end (app → petals)? A photo or short video of it opening would be the best thing on this page.</p>
+      <p>The finished lamp worked. It runs from a button switch and a phone app, and the app also plays music through a speaker built into the lamp, one of the extra features the team added once the MVP was working.</p>
     </div>
   </section>
 
