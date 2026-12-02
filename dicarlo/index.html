@@ -85,9 +85,10 @@
   <section class="chapter">
     <h2><small>04</small>Iterations</h2>
     <div class="body">
-      <p>The early versions had a weak spot: the actuator met the tool at a single insertion point, so the entire swap depended on that one point engaging cleanly. Whenever it didn't, the swap wasn't reliable.</p>
-      <p>Working through failure analysis across three iterations, I kept arriving at the same fix: give the actuator more places to engage the tool. Each iteration added insertion points, so the connection no longer hinged on any single one being perfect. Together with refining the tolerance stack-up between the mating parts, that made the swap consistent and improved reliability by 80%.</p>
-      <p class="todo">Optional: how many insertion points did V1 and the final version have? A number like "1 → 3" would make this even stronger.</p>
+      <p><strong>Version 1</strong> was a lock-and-key design: a servo mounted on its side, actuating vertically to drive a key into the tool. It worked, but the actuator met the tool at a single insertion point, so the entire swap depended on that one point engaging cleanly. Whenever it didn't, the swap wasn't reliable.</p>
+      <p>Working through failure analysis across three iterations, I kept arriving at the same fix: give the actuator more places to engage the tool. Each iteration added insertion points, so the connection no longer hinged on any single one being perfect.</p>
+      <p><strong>The final version</strong> changed the motion entirely, from vertical actuation to rotation in the horizontal plane. Turning the actuator now drives six balls into place at once, spreading the lock across six points instead of one. Together with refining the tolerance stack-up between the mating parts, that made the swap consistent and improved reliability by 80%.</p>
+      <p class="todo">Optional: what did version 2 look like — a step between the key and the six balls?</p>
     </div>
   </section>
 
