@@ -47,16 +47,19 @@
     <h2><small>01</small>The idea</h2>
     <div class="body">
       <p>I wanted to build a hand whose fingers could be driven by an Arduino, and to take it all the way from CAD to a working printed prototype.</p>
-      <p class="todo">Why a bionic hand — what got you interested? Was there a goal like a specific grip or gesture?</p>
     </div>
   </section>
 
   <section class="chapter">
     <h2><small>02</small>Design</h2>
     <div class="body">
-      <p>I designed the hand in SolidWorks with the servos mounted in the base. The servos pull the fingers closed, so the fingers themselves can stay light and simple.</p>
+      <p>I designed the hand in SolidWorks to work like a real one: the "muscles" live in the base, and tendons run up to the fingers.</p>
+      <ul>
+        <li><strong>Closing:</strong> servos in the base pull on strings that act as tendons, curling the fingers closed.</li>
+        <li><strong>Opening:</strong> rubber bands act as springs, pulling the fingers back open when the servo lets the string out.</li>
+      </ul>
+      <p>Keeping the servos in the base means the fingers carry no motors or wiring, so they stay light and simple to print.</p>
       <p>Because the parts were 3D printed, I made 2D drawings with GD&amp;T callouts to define the fabrication tolerances for the printed components.</p>
-      <p class="todo">How do the servos connect to the fingers (string/tendon, linkage)? What makes the fingers open again (springs, elastic, the servo)?</p>
       <div class="figs">
         <figure class="render"><img src="../img/hand-assembly.png" alt="Bionic hand SolidWorks assembly"><figcaption>Assembly</figcaption></figure>
         <figure class="render"><img src="../img/hand-part.png" alt="Bionic hand component CAD"><figcaption>Component</figcaption></figure>
@@ -67,8 +70,7 @@
   <section class="chapter">
     <h2><small>03</small>Build &amp; control</h2>
     <div class="body">
-      <p>I printed the parts, assembled the prototype, and wrote the Arduino control code in C++ to drive the servos.</p>
-      <p class="todo">What went wrong on the first print/assembly, and what did you change? How is it controlled (buttons, a potentiometer, preset motions)?</p>
+      <p>The parts were 3D printed and assembled into a working prototype. It's controlled with push buttons wired to an Arduino, with C++ code driving the servos: press a button and the servo pulls its tendon to close the finger.</p>
       <div class="figs">
         <figure class="render"><img src="../img/hand-prototype.png" alt="Assembled bionic hand prototype with servos"><figcaption>Prototype</figcaption></figure>
       </div>
@@ -78,7 +80,7 @@
   <section class="chapter">
     <h2><small>04</small>Result</h2>
     <div class="body">
-      <p class="todo">What can it do — which fingers move, can it grip anything? What would you change in a V2?</p>
+      <p>The finished prototype opens and closes its fingers at the push of a button: the servos and tendons pull them closed, and the rubber bands spring them back open. The whole thing went from SolidWorks model to working, button-controlled hand.</p>
     </div>
   </section>
 
