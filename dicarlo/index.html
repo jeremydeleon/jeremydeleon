@@ -53,7 +53,6 @@
     <div class="body">
       <p>The Di Carlo Lab is building a benchtop robot that uses LLM-driven automation to run microfluidic bioassay workflows. For one robot to handle a full workflow, it has to switch between different tools, and that switch has to be quick and land in exactly the same place every time.</p>
       <p>I owned the mechanism that makes that swap happen, from the first CAD model through machining, assembly, and testing.</p>
-      <p class="todo">What did the robot do before this existed — were tools swapped by hand? What made a swap "fail" (misalignment, a tool dropping, the lock not seating)?</p>
     </div>
   </section>
 
@@ -61,7 +60,6 @@
     <h2><small>02</small>Design</h2>
     <div class="body">
       <p>I designed the mechanism in Fusion 360 around a rotate-to-lock action: when the actuator turns, six balls rotate and lock into place, holding the toolhead in a fixed, repeatable position. I selected and integrated the servo actuator that drives it. Because the parts would be machined rather than printed, I released fully dimensioned drawings with GD&amp;T per ASME Y14.5 and kept the design documentation current as the design changed.</p>
-      <p class="todo">Optional: why did you pick this servo (torque, size, cost)?</p>
       <div class="figs">
         <figure class="render"><img src="../img/dicarlo-exploded.png" alt="Exploded CAD assembly"><figcaption>Exploded assembly</figcaption></figure>
       </div>
@@ -72,7 +70,6 @@
     <h2><small>03</small>Build</h2>
     <div class="body">
       <p>I machined the structural parts myself on the CNC mill, manual mill, and lathe in the UCLA machine shop, in 6061-T6 aluminum and stainless steel, holding a 0.05 mm assembly tolerance.</p>
-      <p class="todo">Anything that was tricky to machine (thin walls, holding the part, a tight bore)? Roughly how many parts did you make?</p>
       <div class="figs">
         <figure><img src="../img/dicarlo-machining.gif" alt="CNC machining in progress"><figcaption>Machining</figcaption></figure>
         <figure><img src="../img/dicarlo-part.jpg" alt="Finished machined aluminum part"><figcaption>Finished part</figcaption></figure>
@@ -88,7 +85,6 @@
       <p><strong>Version 1</strong> was a lock-and-key design: a servo mounted on its side, actuating vertically to drive a key into the tool. It worked, but the actuator met the tool at a single insertion point, so the entire swap depended on that one point engaging cleanly. Whenever it didn't, the swap wasn't reliable.</p>
       <p>Working through failure analysis across three iterations, I kept arriving at the same fix: give the actuator more places to engage the tool. Each iteration added insertion points, so the connection no longer hinged on any single one being perfect.</p>
       <p><strong>The final version</strong> changed the motion entirely, from vertical actuation to rotation in the horizontal plane. Turning the actuator now drives six balls into place at once, spreading the lock across six points instead of one. Together with refining the tolerance stack-up between the mating parts, that made the swap consistent and improved reliability by 80%.</p>
-      <p class="todo">Optional: what did version 2 look like — a step between the key and the six balls?</p>
     </div>
   </section>
 
@@ -96,7 +92,6 @@
     <h2><small>05</small>Result</h2>
     <div class="body">
       <p>The final mechanism swaps toolheads in under 30 seconds, repeatably, with machined parts held to 0.05 mm.</p>
-      <p class="todo">What happened next — is it in use on the robot? Anything you'd do differently with another iteration?</p>
     </div>
   </section>
 
