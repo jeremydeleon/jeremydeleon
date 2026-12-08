@@ -82,20 +82,20 @@
         <div class="num">02</div>
         <h2><a href="bb8/" style="text-decoration:none">Bruin BB-8</a></h2>
         <div class="meta">ASME X1 Robotics · Sep 2025–Jun 2026</div>
-        <p>An outreach robot whose head has to look alive, turning and tilting on top of a rolling sphere it isn't physically attached to. I designed the internal arm that moves it, coupled to the head through the shell by magnets.</p>
-        <p class="decision">The coupling only works if the magnet gap is right, and we had no force gauge. So I 3D printed test interfaces at different gaps and set the tolerance from what actually held.</p>
+        <p>An outreach robot whose head has to look alive, turning and tilting on top of a rolling sphere it isn't physically attached to. I designed the magnetic attachment that holds the head on through the shell, and helped design the 3-DOF internal arm that moves it.</p>
+        <p class="decision">A plate sliding against the shell would fight the motors and scratch the paint. So I put caster balls on the magnet carrier to make it roll instead, then tested magnet heights on printed carriers to find the one that held.</p>
         <div class="mini-stats">
-          <div><b>3-axis</b><span>head motion, independent of the chassis</span></div>
-          <div><b>±0.25 mm</b><span>interface tolerance, set by testing</span></div>
+          <div><b>3 DOF</b><span>head motion: yaw, pitch, roll</span></div>
+          <div><b>7.9 mm</b><span>dowel fit, picked from 3 printed sizes</span></div>
           <div><b>1.5–2×</b><span>factor of safety, checked with FEA</span></div>
         </div>
-        <div class="tools"><span>SolidWorks</span><span>FEA</span><span>Magnetic coupling</span><span>Motors &amp; IMU</span></div>
+        <div class="tools"><span>SolidWorks</span><span>FEA</span><span>Magnetic coupling</span><span>PETG printing</span></div>
         <a class="full-story" href="bb8/">Read the full story →</a>
       </div>
       <div class="grid g-bb8">
-        <figure><img src="img/bb8-build.jpg" alt="BB-8 internal chassis build" style="object-position:center 40%"></figure>
-        <figure class="render"><img src="img/bb8-sphere.png" alt="BB-8 sphere CAD render"></figure>
-        <figure class="d render"><img src="img/bb8-diagram.png" alt="BB-8 full assembly diagram"></figure>
+        <figure><img src="img/bb8-showcase.jpg" alt="The finished B³ robot at the team showcase" style="object-position:center 25%"></figure>
+        <figure><img src="img/bb8-build.jpg" alt="The assembled internal arm on the drivetrain" style="object-position:center 30%"></figure>
+        <figure class="d render"><img src="img/bb8-arm-subassemblies.jpg" alt="Internal arm CAD showing its three subassemblies"></figure>
       </div>
     </div>
   </section>

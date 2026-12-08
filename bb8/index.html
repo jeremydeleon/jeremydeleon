@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruin BB-8 — Jeremy De Leon</title>
-<meta name="description" content="Designing the magnet-coupled head articulation mechanism for a spherical rolling robot with ASME X1 Robotics at UCLA.">
+<meta name="description" content="Designing the magnetic head attachment and internal arm for B³, a BB-8-style spherical robot built by ASME X1 Robotics at UCLA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
@@ -28,20 +28,20 @@
   <a class="back" href="../#bb8">← All work</a>
   <div class="num">02</div>
   <h1>Bruin BB-8</h1>
-  <p class="summary">A spherical rolling robot whose head stays on top, held only by magnets. I designed the internal mechanism that moves it.</p>
+  <p class="summary">A BB-8-style robot whose head rides on top of a rolling sphere with nothing physically connecting the two. I designed the magnetic attachment that holds the head on, and helped design the internal arm that moves it.</p>
   <dl class="facts-row">
     <div><dt>Role</dt><dd>Mechanical Engineer</dd></div>
-    <div><dt>Team</dt><dd>ASME UCLA · X1 Robotics</dd></div>
+    <div><dt>Team</dt><dd>ASME UCLA · X1 Robotics (~20 members)</dd></div>
     <div><dt>Timeline</dt><dd>Sep 2025–Jun 2026</dd></div>
-    <div><dt>Tools</dt><dd>SolidWorks, FEA, motors, IMU</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, FEA, 3D printing (PETG)</dd></div>
   </dl>
 </header>
 
 <div class="wrap">
-  <div class="p-hero"><img src="../img/bb8-sphere.png" alt="BB-8 sphere CAD render"></div>
+  <div class="p-hero"><img src="../img/bb8-showcase.jpg" alt="The finished B³ robot, painted like BB-8, with its head on top of the shell"></div>
   <div class="stats">
-    <div class="stat"><b>3-axis</b><span>head articulation, independent of the chassis</span></div>
-    <div class="stat"><b>±0.25 mm</b><span>interface tolerances, found through testing</span></div>
+    <div class="stat"><b>3 DOF</b><span>head motion: yaw, ±30° pitch, and roll</span></div>
+    <div class="stat"><b>7.9 mm</b><span>dowel fit, picked from three printed sizes</span></div>
     <div class="stat"><b>1.5–2×</b><span>factor of safety, checked with FEA</span></div>
   </div>
 </div>
@@ -51,44 +51,61 @@
   <section class="chapter">
     <h2><small>01</small>The problem</h2>
     <div class="body">
-      <p>BB-8 is a sphere that rolls: omni-wheels inside drive the shell, which gives it holonomic movement in any direction. The head sits on top of the rolling shell with no physical connection to the inside, held on only by magnets.</p>
-      <p>That means the head has to stay put and stay pointed the right way while the shell spins underneath it. My job was the internal articulation arm that moves the head through the shell.</p>
-      <p>X1 Robotics is a non-competitive club, so the goal wasn't to win anything. BB-8 is an outreach robot, built to show people what engineering can do. For a crowd, the head is the whole effect: it has to look alive, turning and tilting while the body rolls.</p>
+      <p>B³ is X1 Robotics' take on BB-8: a 506 mm sphere that rolls in any direction, with a head on top. Inside, a drivetrain cart spins the shell with omni-wheels like a hamster in a ball, so the shell turns while the cart stays upright.</p>
+      <p>The head is the tricky part. It sits on the outside of a shell that is constantly rotating underneath it, with no shaft or wire passing through. The only thing that can hold it on is magnetism, through the shell wall.</p>
+      <p>And it can't just hold on. B³ is an outreach robot built to show K–12 students what engineering looks like, so the head has to look alive: turning to look around and tilting while the body rolls.</p>
       <div class="figs">
-        <figure class="render"><img src="../img/bb8-diagram.png" alt="BB-8 full assembly diagram"><figcaption>Full assembly</figcaption></figure>
+        <figure class="render"><img src="../img/bb8-assembly-section.jpg" alt="Section view of the full B³ assembly showing the drivetrain, internal arm, and head"><figcaption>Full assembly, shell shown transparent</figcaption></figure>
+        <figure class="render"><img src="../img/bb8-cad.jpg" alt="CAD of the drivetrain and internal arm without the shell"><figcaption>Drivetrain + internal arm</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>02</small>Design</h2>
+    <h2><small>02</small>The internal arm</h2>
     <div class="body">
-      <p>I designed the head mechanism in SolidWorks as an internal arm that reaches 253 mm out to the inside of the shell, with magnets at its tip that couple to the head through the shell wall. Three axes of motion come from two simple stages:</p>
+      <p>The head follows whatever is pressing magnets against the inside of the shell. So the team built an arm that sits on the drivetrain and can put that magnet plate anywhere on the upper sphere.</p>
+      <p>We framed it in spherical coordinates: the pivot sits at the sphere's center and the plate stays at a fixed 253 mm radius. Then each angle gets its own stage:</p>
       <ul>
-        <li><strong>Yaw:</strong> a lazy susan at the bottom of the arm lets the whole arm spin, turning the head left and right.</li>
-        <li><strong>Pitch &amp; roll:</strong> a servo at the base of the arm tilts it, so the head can nod and lean.</li>
+        <li><strong>Yaw:</strong> a lazy susan at the base spins the whole arm continuously, so the head can look in any direction.</li>
+        <li><strong>Pitch:</strong> a high-torque servo tilts the arm ±30° from vertical on aluminum L-brackets and steel bearings, so the head can lean off-center.</li>
+        <li><strong>Roll:</strong> a smaller continuous servo at the top of the arm turns the head in place.</li>
       </ul>
-      <p>Because the head just follows the magnets, all of this happens independently of the chassis rolling the shell. I validated the 6061-T6 aluminum structure with FEA before anything was manufactured, choosing materials to reach a 1.5–2× factor of safety.</p>
+      <p>I helped design the arm and the lazy-susan articulation. Servos were sized from first-principles torque estimates with a safety factor of 2, then checked against what fit inside the shell.</p>
       <div class="figs">
-        <figure><img src="../img/bb8-cad.jpg" alt="BB-8 internal drivetrain CAD"><figcaption>Internal CAD</figcaption></figure>
+        <figure class="render"><img src="../img/bb8-arm-subassemblies.jpg" alt="The internal arm with its three subassemblies highlighted: magnetic arm, pitch pivot, and lazy-susan base"><figcaption>Magnetic arm · pitch pivot · lazy-susan base</figcaption></figure>
+      </div>
+      <div class="figs">
+        <figure class="render"><img src="../img/bb8-lazy-susan.jpg" alt="Lazy-susan base assembly CAD"><figcaption>Lazy-susan (yaw) base</figcaption></figure>
+        <figure class="render"><img src="../img/bb8-pitch-pivot.jpg" alt="Exploded view of the pitch pivot"><figcaption>Pitch pivot, exploded</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>03</small>Testing the magnets</h2>
+    <h2><small>03</small>The magnetic head attachment</h2>
     <div class="body">
-      <p>The magnetic coupling only works if the gap between the internal magnets and the head is right. Rather than guess, I set the interface tolerances empirically.</p>
-      <p>I 3D printed PLA test interfaces at different gaps and compared how well each one held. We didn't have a force gauge, so the testing was qualitative, judging the hold by hand rather than measuring it. It was enough to find the range that worked, and I landed on ±0.25 mm tolerances that keep the coupling strong while still allowing a press-fit assembly.</p>
+      <p>My main piece was the top of the arm: the plate that carries the magnets and pushes them against the inside of the shell. I redesigned it from a teammate's first model, working with the Head team on magnet choice, orientation, and the gap to their magnets, and with the Shell team on the thickness of the inner lining the plate rides on.</p>
+      <ul>
+        <li><strong>Roll, don't drag.</strong> If the plate slid directly against the shell, friction would fight the motors and scratch the shell. I added 1" steel caster balls so the plate rolls over the inside surface instead.</li>
+        <li><strong>Magnets that stay put.</strong> N52 neodymium magnets press-fit into pockets with a backstop wall behind them, so they can't pull out toward the head.</li>
+        <li><strong>Constant contact.</strong> The shell isn't a perfect sphere and the arm has some play, so the plate sits on a dowel and spring that keep it pressed against the shell through small misalignments.</li>
+        <li><strong>PETG, not PLA,</strong> for impact toughness and lower creep under constant magnetic load.</li>
+      </ul>
+      <div class="figs">
+        <figure class="render"><img src="../img/bb8-magnet-carrier.jpg" alt="Exploded and section view of the magnet carrier with caster balls, dowel, and rod"><figcaption>Magnet carrier: caster balls, dowel, rod</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>04</small>Build &amp; integration</h2>
+    <h2><small>04</small>Testing it</h2>
     <div class="body">
-      <p>I integrated the drive motors and an IMU for chassis stabilization, so the robot keeps the shell oriented correctly while it moves.</p>
+      <p><strong>Magnet height.</strong> How far the magnets sit from the shell decides whether the head holds or slides off. Instead of trusting the CAD, I printed carriers with the magnets set higher and lower and compared how well the head held through the shell. We didn't have a force gauge, so this was judged by hand, but it was enough to pick the version that held best.</p>
+      <p><strong>Dowel fit.</strong> Printed holes come out smaller than modeled, so a dowel drawn at exactly 8 mm wouldn't fit the way the CAD said. I printed the dowel at 7.8, 7.9, and 7.95 mm and tried each one. 7.9 mm was the fit that worked.</p>
+      <p><strong>Strength.</strong> I ran a SolidWorks static study on the carrier and brackets and sized them to a 1.5–2× factor of safety, the same safety factor the team used for the arm's other load-bearing parts.</p>
       <div class="figs">
-        <figure><img src="../img/bb8-build.jpg" alt="BB-8 internal chassis build" style="object-position:center 40%"><figcaption>Chassis build</figcaption></figure>
+        <figure class="render"><img src="../img/bb8-fea-bracket.jpg" alt="Von Mises stress plot of the pitch L-bracket"><figcaption>Design-review FEA: pitch L-bracket</figcaption></figure>
       </div>
     </div>
   </section>
@@ -96,7 +113,12 @@
   <section class="chapter">
     <h2><small>05</small>Result</h2>
     <div class="body">
-      <p>BB-8 rolls with the head attached. The magnetic coupling holds the head on top of the shell while the robot drives, and the internal arm lets it turn and tilt independently of the body, which is exactly the effect it needed for outreach.</p>
+      <p>The arm went from all-printed prototypes to a build with water-jet and machined aluminum parts, and the full robot came together by the end of spring: a machined aluminum drivetrain, a painted polycarbonate shell, and web-based controls from the software team.</p>
+      <p>B³ was demoed at the team's end-of-year showcase, and the head stayed on while it drove.</p>
+      <div class="figs">
+        <figure><img src="../img/bb8-build.jpg" alt="The assembled internal arm on the drivetrain, with the magnet carrier on top" style="object-position:center 30%"><figcaption>Arm assembled on the drivetrain</figcaption></figure>
+        <figure><img src="../img/bb8-showcase.jpg" alt="The finished robot at the showcase" style="object-position:center 20%"><figcaption>Showcase</figcaption></figure>
+      </div>
     </div>
   </section>
 
