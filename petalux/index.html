@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petalux Flower Lamp — Jeremy De Leon</title>
-<meta name="description" content="Leading a 10-person team to build a flower lamp whose petals open and close from a phone app, at UCLA Creative Labs.">
+<meta name="description" content="Co-leading an 11-person UCLA Creative Labs team to build a flower lamp that blooms on your schedule, and designing its servo-driven petal mechanism.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
@@ -28,21 +28,21 @@
   <a class="back" href="../#petalux">← All work</a>
   <div class="num">04</div>
   <h1>Petalux Flower Lamp</h1>
-  <p class="summary">A lamp with petals that open and close from a phone app. I led the 10-person team and did the mechanical design.</p>
+  <p class="summary">Light that blossoms on your time: a lamp whose petals open and close at times you set in a phone app. I co-led the 11-person team and designed the blooming mechanism.</p>
   <dl class="facts-row">
-    <div><dt>Role</dt><dd>Project Lead &amp; mechanical design</dd></div>
+    <div><dt>Role</dt><dd>Co-Project Lead &amp; mechanism design</dd></div>
     <div><dt>Org</dt><dd>UCLA Creative Labs</dd></div>
     <div><dt>Timeline</dt><dd>Apr–Jun 2026</dd></div>
-    <div><dt>Tools</dt><dd>Fusion 360, ESP32, BLE, 3D printing</dd></div>
+    <div><dt>Tools</dt><dd>Fusion 360, 3D printing, ESP32, BLE</dd></div>
   </dl>
 </header>
 
 <div class="wrap">
-  <div class="p-hero photo"><img src="../img/petalux-cad.jpg" alt="Petalux petal mechanism in Fusion 360"></div>
+  <div class="p-hero"><img src="../img/petalux-final.jpg" alt="Finished Petalux lamp: pink vellum tulip on a 3D-printed base with an OLED clock and button"></div>
   <div class="stats">
-    <div class="stat"><b>10</b><span>person team across mechanical, electrical &amp; software</span></div>
-    <div class="stat"><b>20°</b><span>petal actuation via lead screw</span></div>
-    <div class="stat"><b>BLE</b><span>phone app talking to ESP32 controls</span></div>
+    <div class="stat"><b>11</b><span>people across mechanical, electrical &amp; software</span></div>
+    <div class="stat"><b>20°</b><span>petal actuation from a servo-driven lead screw</span></div>
+    <div class="stat"><b>4</b><span>petal materials tested before landing on vellum</span></div>
   </div>
 </div>
 
@@ -51,22 +51,48 @@
   <section class="chapter">
     <h2><small>01</small>The idea</h2>
     <div class="body">
-      <p>Petalux is an interactive lamp: tap a button in a phone app and the petals open or close. It's a small consumer product that needs a mechanism, electronics, and an app to all work together.</p>
+      <p>Petalux is a mechanical flower lamp that opens and closes at times the user sets in a phone app. It's a small consumer product, so a mechanism, electronics, and an app all have to work together as one thing.</p>
     </div>
   </section>
 
   <section class="chapter">
     <h2><small>02</small>Leading the team</h2>
     <div class="body">
-      <p>As project lead, I coordinated a 10-person team split into mechanical, electrical, and software subteams, while also doing the mechanical design myself.</p>
-      <p>The key decision was defining a <strong>minimum viable product (MVP)</strong> up front: the core lamp that every subteam agreed on and was expected to deliver before anyone worked on special features. With three subteams building in parallel, that shared target kept the mechanism, electronics, and software converging on one working product instead of drifting into separate side projects. Extras only came once the MVP was in place.</p>
+      <p>I co-led the project with Jeia So. We split the work evenly across everything, technical and logistical, while coordinating three subteams: mechanical &amp; design, electrical, and software.</p>
+      <p>The key decision was defining a <strong>minimum viable product (MVP)</strong> up front: petals that bloom on command from the app, the light, and an OLED clock display. Every subteam was expected to deliver its piece of that before touching anything else. The speaker and the scheduling features were stretch goals.</p>
+      <p>That paid off at the midpoint. Instead of adding features, we re-scoped around what could realistically be working by demo day, so the three subteams kept converging on one finished product instead of drifting into separate side projects.</p>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>03</small>The mechanism</h2>
+    <h2><small>03</small>Exploring the form</h2>
     <div class="body">
-      <p>I designed and iterated the petal mechanism in Fusion 360: a threaded lead screw, a petal bracket, and a motor mount, giving 20° of petal actuation. I checked the gear and linkage clearances in CAD so the petals wouldn't bind as they moved.</p>
+      <p>We started with sketches: different shapes for the base "pot," and an early concept of how a mechanism hidden in the stem could spread the petals.</p>
+      <div class="figs">
+        <figure class="render"><img src="../img/petalux-sketches.jpg" alt="Sketches of base form options"><figcaption>Base form sketches</figcaption></figure>
+        <figure class="render"><img src="../img/petalux-concept.jpg" alt="Early concept sketch of the stem mechanism and petal"><figcaption>Mechanism concept</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>04</small>The petals</h2>
+    <div class="body">
+      <p>The team set three requirements for the petals: <strong>reproducible</strong> (easy to make the same way every time), <strong>lightweight</strong> (so a small actuator can move them), and <strong>semi-transparent</strong> (so the lamp actually glows).</p>
+      <p>3D-printed PLA came first, but it was too heavy and blocked the light. Tracing paper and fabric came next. <strong>Pink vellum</strong> won: it glows when lit, is stiff enough to hold its shape, and is light enough for the mechanism to open.</p>
+      <div class="figs">
+        <figure><img src="../img/petalux-petal-1.jpg" alt="Early petal prototype"><figcaption>Early prototype</figcaption></figure>
+        <figure><img src="../img/petalux-petal-2.jpg" alt="Second petal prototype"><figcaption>Iteration</figcaption></figure>
+        <figure><img src="../img/petalux-petal-3.jpg" alt="Third petal prototype"><figcaption>Iteration</figcaption></figure>
+        <figure><img src="../img/petalux-petal-4.jpg" alt="Vellum petal"><figcaption>Vellum</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>05</small>The mechanism</h2>
+    <div class="body">
+      <p>I designed the blooming mechanism in Fusion 360. A continuous-rotation servo in the base drives a gear meshed with the petal bracket, turning a lead screw that pushes the petals 20° open, and back closed. I checked the gear and linkage clearances in CAD so the petals wouldn't bind as they moved.</p>
       <div class="figs">
         <figure class="render"><img src="../img/petalux-components.jpg" alt="Petalux full assembly and individual components"><figcaption>Assembly &amp; components</figcaption></figure>
         <figure><img src="../img/petalux-cad.jpg" alt="Petal mechanism in Fusion 360 at 20 degrees"><figcaption>Petal motion in Fusion</figcaption></figure>
@@ -75,16 +101,23 @@
   </section>
 
   <section class="chapter">
-    <h2><small>04</small>Electronics &amp; app</h2>
+    <h2><small>06</small>Electronics &amp; app</h2>
     <div class="body">
-      <p>An ESP32 drives the motor, and the phone app talks to it over Bluetooth Low Energy (BLE).</p>
+      <p>The electrical subteam prototyped two breadboard circuits, one for the display and speaker and one for the bloom (switch, servo, LED), then merged them onto a single perfboard with the ESP32 mounted directly on it. That compact board sits on standoffs inside the 3D-printed base, with the servo mounted under the stem.</p>
+      <p>The software subteam built the app in SwiftUI. It talks to the lamp over Bluetooth Low Energy: the ESP32 takes the current time from the phone, then keeps its own clock running even after the phone disconnects.</p>
+      <div class="figs">
+        <figure><img src="../img/petalux-breadboard.jpg" alt="Breadboard prototype of the bloom circuit"><figcaption>Breadboard prototype</figcaption></figure>
+        <figure><img src="../img/petalux-perfboard.jpg" alt="Final perfboard with ESP32, OLED, and speaker"><figcaption>Final perfboard</figcaption></figure>
+        <figure class="render"><img src="../img/petalux-app.jpg" alt="Petalux phone app home screen"><figcaption>App</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>05</small>Result</h2>
+    <h2><small>07</small>Result &amp; what's next</h2>
     <div class="body">
-      <p>The finished lamp worked. It runs from a button switch and a phone app, and the app also plays music through a speaker built into the lamp, one of the extra features the team added once the MVP was working.</p>
+      <p>At demo day the petals bloomed and closed from both the app and a physical switch, with the light, OLED clock, and a bloom sound all working.</p>
+      <p>The next step is closing the loop so the flower blooms automatically when the scheduled alarm goes off. After that: interchangeable petals for different looks, and controls for brightness, light color, and how long the lamp stays open.</p>
     </div>
   </section>
 

@@ -28,7 +28,7 @@
   <a class="back" href="../#dicarlo">← All work</a>
   <div class="num">01</div>
   <h1>Tool Exchange Mechanism</h1>
-  <p class="summary">A toolhead swap mechanism for an AI-driven benchtop lab robot. I designed it in Fusion 360, then machined the parts myself.</p>
+  <p class="summary">A toolhead swap mechanism that lets an LLM-driven benchtop lab robot switch tools on its own. I designed it in Fusion 360, prototyped it in plastic, then machined the final parts myself.</p>
   <dl class="facts-row">
     <div><dt>Role</dt><dd>Undergraduate Researcher, CAD &amp; manufacturing</dd></div>
     <div><dt>Lab</dt><dd>UCLA Di Carlo Lab</dd></div>
@@ -40,9 +40,9 @@
 <div class="wrap">
   <div class="p-hero"><img src="../img/dicarlo-exploded.png" alt="Exploded assembly of the toolhead exchange mechanism"></div>
   <div class="stats">
-    <div class="stat"><b>&lt;30 s</b><span>per toolhead swap, repeatable</span></div>
-    <div class="stat"><b>0.05 mm</b><span>assembly tolerance on machined parts</span></div>
-    <div class="stat"><b>+80%</b><span>reliability across 3 design iterations</span></div>
+    <div class="stat"><b>&lt;30 s</b><span>per toolhead swap, every timed trial</span></div>
+    <div class="stat"><b>0.05 mm</b><span>held on ball seating via an RSS tolerance stack-up</span></div>
+    <div class="stat"><b>5→9 /10</b><span>swap success from V1 to final (+80%)</span></div>
   </div>
 </div>
 
@@ -52,14 +52,17 @@
     <h2><small>01</small>The problem</h2>
     <div class="body">
       <p>The Di Carlo Lab is building a benchtop robot that uses LLM-driven automation to run microfluidic bioassay workflows. For one robot to handle a full workflow, it has to switch between different tools, and that switch has to be quick and land in exactly the same place every time.</p>
-      <p>I owned the mechanism that makes that swap happen, from the first CAD model through machining, assembly, and testing.</p>
+      <p>The goal is a fully automated process. Researchers stay nearby to keep an eye on things, but the robot should be able to put down a pipette, pick up a gripper, and keep going without anyone stepping in. The mechanism was designed alongside the robot itself, so it's what makes multi-tool workflows possible at all.</p>
+      <p>I owned the mechanism that makes that swap happen, from the first CAD model through prototyping, machining, assembly, and testing.</p>
     </div>
   </section>
 
   <section class="chapter">
     <h2><small>02</small>Design</h2>
     <div class="body">
-      <p>I designed the mechanism in Fusion 360 around a rotate-to-lock action: when the actuator turns, six balls rotate and lock into place, holding the toolhead in a fixed, repeatable position. I selected and integrated the servo actuator that drives it. Because the parts would be machined rather than printed, I released fully dimensioned drawings with GD&amp;T per ASME Y14.5 and kept the design documentation current as the design changed.</p>
+      <p>I designed the mechanism in Fusion 360 around a rotate-to-lock action: when the actuator turns, six balls rotate and lock into place, holding the toolhead in a fixed, repeatable position.</p>
+      <p><strong>Designing around a fixed part.</strong> The lab already had a servo, so instead of picking an actuator I designed the mechanism around that one. I checked its rated torque against what it takes to rotate the lock, sized the drive so it turns without stalling, and fit everything to the servo's mounting envelope.</p>
+      <p>Because the final parts would be machined rather than printed, I released fully dimensioned drawings with GD&amp;T per ASME Y14.5 and kept the design documentation current as the design changed.</p>
       <div class="figs">
         <figure class="render"><img src="../img/dicarlo-exploded.png" alt="Exploded CAD assembly"><figcaption>Exploded assembly</figcaption></figure>
       </div>
@@ -69,7 +72,8 @@
   <section class="chapter">
     <h2><small>03</small>Build</h2>
     <div class="body">
-      <p>I machined the structural parts myself on the CNC mill, manual mill, and lathe in the UCLA machine shop, in 6061-T6 aluminum and stainless steel, holding a 0.05 mm assembly tolerance.</p>
+      <p>Every version was 3D printed in PLA first, which made it cheap to test whether a concept worked before committing to metal. Only the final design was machined. I made those parts myself on the CNC mill, manual mill, and lathe in the UCLA machine shop: a 6061 aluminum structure and stainless steel balls.</p>
+      <p><strong>Tolerancing.</strong> The critical dimension is how far the six balls seat into their pockets, since that decides whether the lock engages fully. That dimension depends on a chain of about four parts: housing, rotating ring, ball, and tool plate. I ran a statistical (RSS) tolerance stack-up on that chain instead of a worst-case one. It let me hold 0.05 mm where it mattered and relax tolerances on non-critical features, which made the parts easier to machine.</p>
       <div class="figs">
         <figure><img src="../img/dicarlo-machining.gif" alt="CNC machining in progress"><figcaption>Machining</figcaption></figure>
         <figure><img src="../img/dicarlo-part.jpg" alt="Finished machined aluminum part"><figcaption>Finished part</figcaption></figure>
@@ -84,14 +88,15 @@
     <div class="body">
       <p><strong>Version 1</strong> was a lock-and-key design: a servo mounted on its side, actuating vertically to drive a key into the tool. It worked, but the actuator met the tool at a single insertion point, so the entire swap depended on that one point engaging cleanly. Whenever it didn't, the swap wasn't reliable.</p>
       <p>Working through failure analysis across three iterations, I kept arriving at the same fix: give the actuator more places to engage the tool. Each iteration added insertion points, so the connection no longer hinged on any single one being perfect.</p>
-      <p><strong>The final version</strong> changed the motion entirely, from vertical actuation to rotation in the horizontal plane. Turning the actuator now drives six balls into place at once, spreading the lock across six points instead of one. Together with refining the tolerance stack-up between the mating parts, that made the swap consistent and improved reliability by 80%.</p>
+      <p><strong>The final version</strong> changed the motion entirely, from vertical actuation to rotation in the horizontal plane. Turning the actuator now drives six balls into place at once, spreading the lock across six points instead of one. Together with refining the tolerance stack-up between the mating parts, that made the swap consistent.</p>
+      <p><strong>Measuring it.</strong> I ran about 10 swaps per version. V1 succeeded about 5 times in 10; the final design succeeded about 9 in 10, an 80% improvement in swap success.</p>
     </div>
   </section>
 
   <section class="chapter">
     <h2><small>05</small>Result</h2>
     <div class="body">
-      <p>The final mechanism swaps toolheads in under 30 seconds, repeatably, with machined parts held to 0.05 mm.</p>
+      <p>The final mechanism swaps toolheads in under 30 seconds in every timed trial, with machined parts held to 0.05 mm. It was mounted on the robot and used in the lab's testing. When I left, I handed off the CAD and GD&amp;T drawings to the next student.</p>
     </div>
   </section>
 

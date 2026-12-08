@@ -72,7 +72,8 @@ section.block { padding: 96px 0; border-bottom: 1px solid var(--line); }
 .g-bb8 .d { grid-column: 1 / 3; }
 .g-hand { grid-template-columns: 1.2fr 1fr; grid-template-rows: 300px 300px; }
 .g-hand .a { grid-row: 1 / 3; }
-.g-lamp { grid-template-rows: 300px 380px; }
+.g-lamp { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 330px 330px; }
+.g-lamp .a { grid-row: 1 / 3; }
 
 /* ── More work ── */
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
@@ -187,3 +188,21 @@ footer .wrap { display: flex; justify-content: space-between; }
   .p-hero { height: 360px; }
   .next strong { font-size: 26px; }
 }
+
+/* ── Homepage: key decision + compact stats ── */
+.info p.decision { margin-top: 16px; font-size: 15px; color: #333; padding-left: 14px; border-left: 2px solid var(--accent); }
+.info p.decision::before { content: "Key decision"; display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.mini-stats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mini-stats div { padding: 12px 10px 12px 0; }
+.mini-stats b { display: block; font-family: "League Spartan", sans-serif; font-size: 22px; line-height: 1.1; color: var(--accent); white-space: nowrap; }
+.mini-stats span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+
+/* ── Featured experience card (ANEUVO) ── */
+.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+.card.featured p { font-size: 15.5px; max-width: 70ch; }
+.card.featured p.decision { margin-top: 14px; font-size: 15px; color: #333; padding-left: 14px; border-left: 2px solid var(--accent); }
+.card.featured p.decision::before { content: "Key decision"; display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.card.featured ul { margin-top: 16px; }
+.f-stats { margin-top: 0; grid-template-columns: 1fr 1fr; }
+.f-stats b { font-size: 24px; }
+@media (max-width: 880px) { .card.featured { grid-template-columns: 1fr; gap: 20px; } }

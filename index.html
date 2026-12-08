@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jeremy De Leon — Mechanical Engineer</title>
-<meta name="description" content="Jeremy De Leon — mechanical engineering student at UCLA. Mechanisms, product design, and hardware built from CAD to machined part.">
+<title>Jeremy De Leon — Mechanical &amp; Product Design Engineer</title>
+<meta name="description" content="Jeremy De Leon — mechanical and product design engineering student at UCLA. Products and the mechanisms inside them, taken from CAD to machined, tested part.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
   <div class="hero-left">
     <h1>Jeremy<br>De Leon</h1>
     <div class="sub">Mechanical Engineering, UCLA · Class of 2028</div>
-    <p class="intro">I design mechanisms and products, then take them from CAD to the machined, printed, working part.</p>
+    <p class="intro">I design products and the mechanisms inside them, then take them from CAD to the machined, printed, working part.</p>
     <ul class="index" id="work-index">
       <li><a href="#dicarlo">Tool Exchange Mechanism<span>Di Carlo Lab</span></a></li>
       <li><a href="#bb8">Bruin BB-8<span>ASME X1 Robotics</span></a></li>
@@ -55,14 +55,14 @@
         <div class="num">01</div>
         <h2><a href="dicarlo/" style="text-decoration:none">Tool Exchange Mechanism</a></h2>
         <div class="meta">Di Carlo Lab, AI Benchtop Robot · Jan–Jun 2026</div>
-        <p>Toolhead swap mechanism for a benchtop lab robot. I designed it in Fusion 360 and machined the parts myself on the CNC, manual mill, and lathe.</p>
-        <ul>
-          <li>Toolhead swaps in <strong>under 30 seconds</strong></li>
-          <li><strong>0.05 mm</strong> assembly tolerance</li>
-          <li>Reliability up <strong>80%</strong> over 3 iterations, from failure analysis and tolerance stack-up</li>
-          <li>Servo selection and integration, GD&amp;T drawings per ASME Y14.5</li>
-        </ul>
-        <div class="tools"><span>Fusion 360</span><span>CNC</span><span>Manual mill</span><span>Lathe</span><span>GD&amp;T</span></div>
+        <p>An LLM-driven lab robot has to switch on its own between tools like a pipette and a gripper, and every swap has to land in exactly the same place. I owned the mechanism that does it, from Fusion 360 to parts I machined myself.</p>
+        <p class="decision">My first version locked at a single point, so one bad engagement meant a failed swap. I redesigned it so turning the actuator drives six balls into place at once, and swap success went from 5 in 10 to 9 in 10.</p>
+        <div class="mini-stats">
+          <div><b>&lt;30 s</b><span>per swap, timed</span></div>
+          <div><b>0.05 mm</b><span>held via RSS tolerance stack-up</span></div>
+          <div><b>5→9 /10</b><span>swap success, V1 to final</span></div>
+        </div>
+        <div class="tools"><span>Fusion 360</span><span>CNC</span><span>Manual mill</span><span>Lathe</span><span>GD&amp;T (ASME Y14.5)</span><span>RSS tolerance stack-up</span></div>
         <a class="full-story" href="dicarlo/">Read the full story →</a>
       </div>
       <div class="grid g-dicarlo">
@@ -82,14 +82,14 @@
         <div class="num">02</div>
         <h2><a href="bb8/" style="text-decoration:none">Bruin BB-8</a></h2>
         <div class="meta">ASME X1 Robotics · Sep 2025–Jun 2026</div>
-        <p>Spherical rolling robot. Omni-wheels inside drive the shell, and the head is held on magnetically. I worked on the magnet-coupled mechanism that moves the head.</p>
-        <ul>
-          <li>3-axis head articulation, independent of the chassis</li>
-          <li><strong>±0.25 mm</strong> interface tolerances, found through testing</li>
-          <li><strong>1.5–2×</strong> factor of safety, checked with FEA</li>
-          <li>Integrated drive motors and IMU for stabilization</li>
-        </ul>
-        <div class="tools"><span>SolidWorks</span><span>FEA</span><span>Magnetic coupling</span><span>IMU</span></div>
+        <p>An outreach robot whose head has to look alive, turning and tilting on top of a rolling sphere it isn't physically attached to. I designed the internal arm that moves it, coupled to the head through the shell by magnets.</p>
+        <p class="decision">The coupling only works if the magnet gap is right, and we had no force gauge. So I 3D printed test interfaces at different gaps and set the tolerance from what actually held.</p>
+        <div class="mini-stats">
+          <div><b>3-axis</b><span>head motion, independent of the chassis</span></div>
+          <div><b>±0.25 mm</b><span>interface tolerance, set by testing</span></div>
+          <div><b>1.5–2×</b><span>factor of safety, checked with FEA</span></div>
+        </div>
+        <div class="tools"><span>SolidWorks</span><span>FEA</span><span>Magnetic coupling</span><span>Motors &amp; IMU</span></div>
         <a class="full-story" href="bb8/">Read the full story →</a>
       </div>
       <div class="grid g-bb8">
@@ -106,12 +106,14 @@
       <div class="info">
         <div class="num">03</div>
         <h2><a href="bionic-hand/" style="text-decoration:none">Bionic Hand</a></h2>
-        <div class="meta">Personal project</div>
-        <p>Arduino-controlled hand with servo-driven fingers. Designed in SolidWorks and 3D printed.</p>
-        <ul>
-          <li>Servos on the base pull the fingers closed</li>
-          <li>2D drawings with GD&amp;T callouts for the printed parts</li>
-        </ul>
+        <div class="meta">Personal project · 2024</div>
+        <p>A hand built to work like a real one: the "muscles" sit in the base and pull tendons up to the fingers. I took it from SolidWorks to a working, button-controlled prototype.</p>
+        <p class="decision">Servos in the base pull string tendons to curl each finger closed, and rubber bands spring it back open. Keeping the motors out of the fingers keeps them light and simple to print.</p>
+        <div class="mini-stats">
+          <div><b>0</b><span>motors or wiring in the fingers</span></div>
+          <div><b>GD&amp;T</b><span>drawings for the printed parts</span></div>
+          <div><b>C++</b><span>Arduino button control</span></div>
+        </div>
         <div class="tools"><span>SolidWorks</span><span>Arduino</span><span>C++</span><span>3D printing</span></div>
         <a class="full-story" href="bionic-hand/">Read the full story →</a>
       </div>
@@ -130,15 +132,18 @@
         <div class="num">04</div>
         <h2><a href="petalux/" style="text-decoration:none">Petalux Flower Lamp</a></h2>
         <div class="meta">UCLA Creative Labs · Apr–Jun 2026</div>
-        <p>Lamp with petals that open and close from a phone app. I led the 10-person team and did the mechanical design.</p>
-        <ul>
-          <li>BLE app talking to ESP32 controls</li>
-          <li>Checked gear and linkage clearances in Fusion so the petals don't bind</li>
-        </ul>
-        <div class="tools"><span>Fusion 360</span><span>ESP32</span><span>BLE</span><span>3D printing</span></div>
+        <p>A consumer lamp whose petals bloom at times you set in a phone app, so the mechanism, electronics, and app all have to work as one product. I co-led the team and designed the blooming mechanism.</p>
+        <p class="decision">With three subteams building in parallel, we had everyone agree on a minimum viable lamp first (app-controlled bloom, light, OLED clock), then re-scoped at the midpoint to what could work by demo day.</p>
+        <div class="mini-stats">
+          <div><b>11</b><span>people across mech, electrical &amp; software</span></div>
+          <div><b>20°</b><span>petal actuation via servo-driven lead screw</span></div>
+          <div><b>4</b><span>petal materials tested before vellum</span></div>
+        </div>
+        <div class="tools"><span>Fusion 360</span><span>3D printing</span><span>ESP32</span><span>BLE</span></div>
         <a class="full-story" href="petalux/">Read the full story →</a>
       </div>
       <div class="grid g-lamp">
+        <figure class="a"><img src="img/petalux-final.jpg" alt="Finished Petalux lamp on its 3D-printed base with OLED clock"><figcaption>Finished lamp</figcaption></figure>
         <figure class="render"><img src="img/petalux-components.jpg" alt="Petalux full assembly and individual components"></figure>
         <figure><img src="img/petalux-cad.jpg" alt="Petalux petal mechanism in Fusion 360"></figure>
       </div>
@@ -151,14 +156,25 @@
       <div class="label">Experience</div>
       <h2 class="section-title">More work</h2>
       <div class="cards">
-        <div class="card">
-          <h3>Wearable Device Cable Clip</h3>
-          <div class="meta">ANEUVO · Mechanical Engineering Intern · Jun–Sep 2026</div>
-          <ul>
-            <li>Press-fit clip in SolidWorks for a wearable neurostimulation device</li>
-            <li>Eliminated a spring through iterative DFM, cutting part count and cost</li>
-            <li>Injection molding constraints (wall thickness, draft) for single-part production</li>
-          </ul>
+        <div class="card featured">
+          <div class="f-main">
+            <h3>Wearable Neurostimulator Cable Clip</h3>
+            <div class="meta">ANEUVO · Mechanical Engineering Intern · Jun–Sep 2026</div>
+            <p>ANEUVO's FDA-cleared ExaStim treats spinal cord injury through electrode pads on the back of the neck. The cable's weight drags the pad down until it peels off, and re-setting up costs clinicians 10–20 minutes of a 45–60 minute therapy session. I wrote and ran a clinician survey to pin down the problem, then designed a clip that moves the cable's weight off the pad and onto the patient's clothing.</p>
+            <p class="decision">The original concept was a 2-part spring-loaded clip, like a chip clip. I replaced it with a one-piece flexure that works like a bobby pin: no spring to buy, no spring to assemble.</p>
+            <ul>
+              <li>5 design revisions targeting cable retention, tested on 3D-printed prototypes</li>
+              <li>Designed for single-part injection molding: wall thickness and draft angles</li>
+              <li>Supported 2 rounds of clinician trials on patients, with with/without-clip surveys</li>
+              <li>Sent the design to manufacturers for mold and sample quotes</li>
+            </ul>
+          </div>
+          <div class="mini-stats f-stats">
+            <div><b>10–20 min</b><span>of a 45–60 min session lost when a pad peels</span></div>
+            <div><b>2 → 1</b><span>parts: spring replaced by a flexure (−50%)</span></div>
+            <div><b>5</b><span>design revisions</span></div>
+            <div><b>2</b><span>rounds of clinician trials</span></div>
+          </div>
         </div>
         <div class="card">
           <h3>Motorized Winch &amp; Frame</h3>
@@ -210,11 +226,11 @@
       <img src="img/portrait.jpg" alt="Portrait of Jeremy De Leon">
       <div>
         <div class="label">About</div>
-        <p class="lead">I'm a mechanical engineering student at UCLA who likes owning a part from the first sketch to the finished, tested piece.</p>
-        <p>My work spans mechanism design, design for manufacturing, and hands-on fabrication: CAD in SolidWorks and Fusion 360, FEA, GD&amp;T drawings, and machining on CNC mills and lathes. Outside of engineering I paint and draw.</p>
+        <p class="lead">I'm a mechanical engineering student at UCLA who likes owning a product from the first sketch to the finished, tested part.</p>
+        <p>My work spans product and mechanism design, design for manufacturing, and hands-on fabrication: CAD in SolidWorks and Fusion 360, FEA, GD&amp;T drawings, and machining on CNC mills and lathes. Outside of engineering I paint and draw.</p>
         <dl class="facts">
           <div><dt>Education</dt><dd>B.S. Mechanical Engineering, UCLA — June 2028</dd></div>
-          <div><dt>Looking for</dt><dd>Internships &amp; co-ops, 2027</dd></div>
+          <div><dt>Looking for</dt><dd>Product design &amp; mechanical engineering internships and co-ops, 2027</dd></div>
           <div><dt>Tools</dt><dd>SolidWorks, Fusion 360, Onshape, ANSYS, MATLAB, Python, C++</dd></div>
           <div><dt>Activities</dt><dd>Theta Tau, Pilipinos in Engineering, Pilipino Cultural Night</dd></div>
         </dl>
