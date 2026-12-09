@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bionic Hand — Jeremy De Leon</title>
-<meta name="description" content="An Arduino-controlled bionic hand with servo-driven fingers, designed in SolidWorks and 3D printed.">
+<meta name="description" content="A three-finger, tendon-driven gripper designed in SolidWorks to pick up and stack blocks: ENGR 1BI team project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
@@ -28,64 +28,81 @@
   <a class="back" href="../#hand">← All work</a>
   <div class="num">03</div>
   <h1>Bionic Hand</h1>
-  <p class="summary">An Arduino-controlled hand with servo-driven fingers, designed in SolidWorks and 3D printed.</p>
+  <p class="summary">A three-finger, tendon-driven gripper built to pick up and stack blocks. I designed it in SolidWorks and ran its design iterations.</p>
   <dl class="facts-row">
-    <div><dt>Type</dt><dd>Personal project</dd></div>
-    <div><dt>Focus</dt><dd>Mechanism design, electromechanical control</dd></div>
-    <div><dt>Year</dt><dd>2024</dd></div>
-    <div><dt>Tools</dt><dd>SolidWorks, Arduino, C++, 3D printing</dd></div>
+    <div><dt>Role</dt><dd>Mechanical design: CAD, GD&amp;T drawings, iteration</dd></div>
+    <div><dt>Team</dt><dd>ENGR 1BI, UCLA · 4 students</dd></div>
+    <div><dt>Year</dt><dd>Spring 2026</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, GD&amp;T, 3D printing, Arduino</dd></div>
   </dl>
 </header>
 
 <div class="wrap">
-  <div class="p-hero"><img src="../img/hand-prototype.png" alt="Bionic hand prototype"></div>
+  <div class="p-hero"><img src="../img/hand-prototype.png" alt="The finished three-finger hand: green printed fingers, a white palm, and red and pink servo spools at the base"></div>
 </div>
 
 <main class="wrap story">
 
   <section class="chapter">
-    <h2><small>01</small>The idea</h2>
+    <h2><small>01</small>The brief</h2>
     <div class="body">
-      <p>I wanted to build a hand whose fingers could be driven by an Arduino, and to take it all the way from CAD to a working printed prototype.</p>
+      <p>Our class challenge was to build a hand that could handle real objects. We focused on picking up and stacking wooden blocks and sorting shapes.</p>
+      <p>We picked two goals to design for. <strong>Speed:</strong> if a block slips, the hand should be able to grab and restack it quickly. <strong>Control:</strong> it should grab a block the same way every time.</p>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>02</small>Design</h2>
+    <h2><small>02</small>Designing around the object</h2>
     <div class="body">
-      <p>I designed the hand in SolidWorks to work like a real one: the "muscles" live in the base, and tendons run up to the fingers.</p>
+      <p>The obvious starting point is to copy a human hand. Instead, we shaped the grip around the objects it actually had to hold. A cube doesn't need five fingers, so the hand has three that close together like a pincer. That still covers most of the basic grasping motions a human hand makes.</p>
       <ul>
-        <li><strong>Closing:</strong> servos in the base pull on strings that act as tendons, curling the fingers closed.</li>
-        <li><strong>Opening:</strong> rubber bands act as springs, pulling the fingers back open when the servo lets the string out.</li>
+        <li><strong>Closing:</strong> servos in the base wind string onto spools, and the string acts as a tendon that curls each finger shut.</li>
+        <li><strong>Opening:</strong> rubber bands pull the fingers back open when the servo lets the string out.</li>
+        <li><strong>Why this setup:</strong> we wanted the simplest mechanism with the fewest ways to fail. Keeping the motors in the base also means the fingers carry no wiring and stay light and easy to print.</li>
       </ul>
-      <p>Keeping the servos in the base means the fingers carry no motors or wiring, so they stay light and simple to print.</p>
-      <p>Because the parts were 3D printed, I made 2D drawings with GD&amp;T callouts to define the fabrication tolerances for the printed components.</p>
+      <p>I modeled the fingers and palm in SolidWorks and made 2D drawings with GD&amp;T callouts for the finger links and palm, defining the pin-hole fits for the printed parts.</p>
       <div class="figs">
-        <figure class="render"><img src="../img/hand-assembly.png" alt="Bionic hand SolidWorks assembly"><figcaption>Assembly</figcaption></figure>
-        <figure class="render"><img src="../img/hand-part.png" alt="Bionic hand component CAD"><figcaption>Component</figcaption></figure>
+        <figure class="render"><img src="../img/hand-assembly.png" alt="SolidWorks assembly of the three-finger hand with servos in the base"><figcaption>Final assembly</figcaption></figure>
+        <figure class="render"><img src="../img/hand-part.png" alt="CAD of a single finger link with pin bosses"><figcaption>Finger link</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>03</small>Build &amp; control</h2>
+    <h2><small>03</small>Iterating</h2>
     <div class="body">
-      <p>The parts were 3D printed and assembled into a working prototype. It's controlled with push buttons wired to an Arduino, with C++ code driving the servos: press a button and the servo pulls its tendon to close the finger.</p>
+      <p>I made these changes across the prototype rounds:</p>
+      <ul>
+        <li><strong>2 joints → 3 joints per finger,</strong> so the string could reliably curl the finger closed around a block.</li>
+        <li><strong>Smoother joints.</strong> I fixed the printed-part tolerances so the joints moved freely instead of catching.</li>
+        <li><strong>Larger servos</strong> and <strong>better finger placement</strong> on the palm.</li>
+        <li><strong>Yarn instead of fishing line</strong> for the tendons, and <strong>tied to the fingertip</strong> instead of taped.</li>
+        <li><strong>Rubber-band tension,</strong> tuned so the fingers reliably sprang back open.</li>
+      </ul>
       <div class="figs">
-        <figure class="render"><img src="../img/hand-prototype.png" alt="Assembled bionic hand prototype with servos"><figcaption>Prototype</figcaption></figure>
+        <figure class="render"><img src="../img/hand-iterations.png" alt="Three CAD iterations of the finger and palm, from a two-joint finger to the final three-joint design"><figcaption>Prototype CAD, early to final</figcaption></figure>
+        <figure class="render"><img src="../img/hand-circuit.png" alt="Circuit diagram: Arduino Uno, three servos, and two push buttons on a breadboard"><figcaption>Control circuit: Arduino, 3 servos, 2 buttons</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="chapter">
-    <h2><small>04</small>Result</h2>
+    <h2><small>04</small>Who it could help</h2>
     <div class="body">
-      <p>The finished prototype opens and closes its fingers at the push of a button: the servos and tendons pull them closed, and the rubber bands spring them back open. The whole thing went from SolidWorks model to working, button-controlled hand.</p>
+      <p>I also wrote our clinical-application concept: turning the hand into an assist device for people with hand weakness after a stroke. It would strap onto the back of the hand and be detachable. An implanted EMG sensor near the forearm muscles would read when the person is trying to grab or let go. This was a concept for the presentation, not something we built.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>05</small>Result</h2>
+    <div class="body">
+      <p>The final hand worked on all of the class challenges. A teammate wrote the Arduino code, and push buttons drive the servos to close and open the fingers. Grapes were the hardest object to grab, and we looked at adding flex and pressure sensors for that task.</p>
     </div>
   </section>
 
   <a class="next" href="../petalux/"><span>Next project</span><strong>Petalux Flower Lamp →</strong></a>
 </main>
+
 
 <footer><div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div></footer>
 <div id="lb" aria-hidden="true"><img alt=""></div>
