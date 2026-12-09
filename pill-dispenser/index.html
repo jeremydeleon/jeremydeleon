@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pill TTime — Jeremy De Leon</title>
+<meta name="description" content="An automated pill dispenser with swappable metering discs for different pill sizes: mechanical lead, Bruin Engineers, Spring 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../" class="brand">Jeremy De Leon</a>
+    <ul class="nav-links">
+      <li><a href="../#work">Work</a></li>
+      <li class="hide-sm"><a href="../#art">Art</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../JeremyDeLeon_Resume.pdf" target="_blank" class="btn-sm">Resume ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap p-head">
+  <a class="back" href="../#pill">← All work</a>
+  <div class="num">05</div>
+  <h1>Pill TTime</h1>
+  <p class="summary">An automated pill dispenser that releases the right pills on schedule. I led the mechanical design and came up with swappable discs that let one machine handle different pill sizes.</p>
+  <dl class="facts-row">
+    <div><dt>Role</dt><dd>Mechanical lead (4-person mech subteam)</dd></div>
+    <div><dt>Team</dt><dd>Bruin Engineers · 16 students across mech, electrical, software, UX</dd></div>
+    <div><dt>Year</dt><dd>Spring 2025 · one-week build</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, 3D printing (PLA)</dd></div>
+  </dl>
+</header>
+
+<div class="wrap">
+  <div class="p-hero"><img src="../img/pill-render.png" alt="SolidWorks render of the dispenser: three angled hoppers on top of a box housing with a pill exit cup at the front"></div>
+</div>
+
+<main class="wrap story">
+
+  <section class="chapter">
+    <h2><small>01</small>The problem</h2>
+    <div class="body">
+      <p>Taking medication on time sounds simple until you're managing several prescriptions, or managing them for someone else. Our users were older adults and their caregivers, who have to deal with forgotten doses, multiple medications, and the risk of taking the wrong pill.</p>
+      <p>The goal was a dispenser that releases the right number and type of pills on a schedule, paired with an app that sends reminders. My job was the machine itself.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>02</small>How it dispenses</h2>
+    <div class="body">
+      <p>I modeled the hoppers, metering discs, funnel housing, and housing plate in SolidWorks, all printable in PLA, with a 22.5 × 7.5 cm footprint.</p>
+      <ul>
+        <li><strong>Hoppers:</strong> each medication sits in its own angled hopper, so pills slide down toward the bottom on their own.</li>
+        <li><strong>Metering disc:</strong> under each hopper, a servo turns a slotted disc. One pill falls into each pocket and is carried to the exit hole, where it drops through.</li>
+        <li><strong>Counting:</strong> an IR sensor counts each pill that falls, so the machine stops once the scheduled dose is out.</li>
+        <li><strong>Funnel housing:</strong> the base doubles as the electronics housing and a funnel that guides every pill to a single cup at the front.</li>
+      </ul>
+      <div class="figs">
+        <figure class="render"><img src="../img/pill-hoppers-front.png" alt="Front view of the three hoppers, each holding a different metering disc"><figcaption>Three hoppers, three disc sizes</figcaption></figure>
+        <figure class="render"><img src="../img/pill-discs.png" alt="Three metering discs with different pocket sizes around their rims"><figcaption>Swappable metering discs</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>03</small>One machine, many pill sizes</h2>
+    <div class="body">
+      <p>Pills come in very different sizes and shapes, so a single disc couldn't fit them all. If the pocket is too big, two pills fall in. If it's too small, the pill never drops.</p>
+      <p>My solution was to make the disc swappable. I designed three sizes, small, medium, and large, each with pockets matched to a range of pills. Setting up a hopper for a new medication means swapping in the right disc instead of redesigning the machine.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>04</small>Scoping to the deadline</h2>
+    <div class="body">
+      <p>We had one week to build it. The proposal called for five compartments, each with its own servo and sensor. With that timeline, and a shipping delay on the servos, we cut it to three compartments so we could get one reliable mechanism working rather than five rushed ones.</p>
+      <p>We also split the funnel housing into two halves so each half fit on the 3D printer's bed.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><small>05</small>Result</h2>
+    <div class="body">
+      <p>The printed dispenser worked in our final demo, releasing pills from the hoppers on command. It wasn't perfect: it sometimes jammed or let two pills through at once. Those are the two problems a next version would need to solve.</p>
+    </div>
+  </section>
+
+  <a class="next" href="../dicarlo/"><span>Back to the first project</span><strong>Tool Exchange Mechanism →</strong></a>
+</main>
+
+<footer><div class="wrap"><span>Jeremy De Leon</span><span>© 2026</span></div></footer>
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>
